@@ -1,8 +1,8 @@
 # Tarea2-SO-2026
 
 Tarea 2: Lectores y escritores (C++17).
-Contiene la base común y `rw.cpp` con la lectura de argumentos y creación
-de hebras de R1. Las implementaciones de los controles y R2 están pendientes.
+Contiene la base común y `rw.cpp` con R1 y R2. Las implementaciones de los
+controles están pendientes.
 
 ## Reparto e interfaces
 
@@ -68,7 +68,7 @@ argumento opcional `notraza`. También comprueba que `2EK` y `(L + E)K` quepan
 en un `long`, crea las hebras y espera a todas las que logró crear.
 
 Cada hebra hace `K` entradas y salidas por el control, y simula el trabajo
-con la duración indicada. Los comentarios marcan dónde se agregará R2.
+con la duración indicada.
 
 Se puede comprobar la compilación de este archivo por separado:
 
@@ -79,3 +79,23 @@ g++ -std=c++17 -Wall -Wextra -pthread -c rw.cpp -o /tmp/rw.o
 Para enlazar y ejecutar el programa real todavía faltan las definiciones de
 `MonitorRW` y `ControlAtomicoRW`. El estado privado de cada control se
 completará en su bloque manteniendo la API común.
+
+## R2
+
+Hay un solo `Registro`, con ambos campos inicializados en cero. Las escritoras
+incrementan `version` y luego asignan `doble_version = 2 * version`. Las lectoras
+leen ambos campos y cuentan una inconsistencia si no se cumple esa igualdad.
+
+El mismo código sirve para ambos controles mediante `ControlRW&`. El registro
+y las pausas se usan entre `entrar_*()` y `salir_*()`, fuera de los métodos del
+control. Si la duración es cero, no se llama a `sleep_for()`.
+
+`Diagnostico` agrupa contadores atómicos de lectoras y escritoras activas,
+máximo de lectoras simultáneas, inconsistencias y violaciones de exclusión.
+Se actualizan después de entrar y antes de salir; no deciden la admisión.
+El CAS que actualiza el máximo solo evita perder actualizaciones del contador.
+
+Después de todos los `join()` se comprueban `version_final = E*K`,
+`doble_version_final = 2*E*K`, cero inconsistencias, cero violaciones de
+exclusión y cero hebras activas. Se muestran esos resultados y `correcto=SI/NO`;
+si la comprobación falla, el programa termina con código 1.

@@ -1,6 +1,7 @@
 #include "control_atomico_rw.h"
 #include "monitor_rw.h"
 
+#include <atomic>
 #include <chrono>
 #include <exception>
 #include <functional>
@@ -15,6 +16,14 @@
 
 thread_local int id_hebra = -1;
 
+struct Diagnostico {
+    std::atomic<int> lectoras_activas{0};
+    std::atomic<int> escritoras_activas{0};
+    std::atomic<int> max_lectoras{0};
+    std::atomic<long> inconsistencias{0};
+    std::atomic<long> violaciones_exclusion{0};
+};
+
 long leer_numero(const char* texto) {
     std::string numero = texto;
     if (numero.empty() || numero.find_first_not_of("0123456789") != std::string::npos) {
@@ -23,26 +32,56 @@ long leer_numero(const char* texto) {
     return std::stol(numero);
 }
 
-void lectora(ControlRW& control, int id, long K, long dur_lec_us) {
+void lectora(ControlRW& control, Registro& registro, Diagnostico& diagnostico,
+             int id, long K, long dur_lec_us) {
     id_hebra = id;
     for (long i = 0; i < K; ++i) {
         control.entrar_lectura();
-        // Aqui voy a leer el registro cuando agregue R2.
+
+        // Estos contadores solo revisan lo que pasa despues de entrar.
+        int activas = diagnostico.lectoras_activas.fetch_add(1) + 1;
+        if (diagnostico.escritoras_activas.load() > 0) {
+            ++diagnostico.violaciones_exclusion;
+        }
+
+        // Guardo el maximo sin perder actualizaciones de otras lectoras.
+        int maximo = diagnostico.max_lectoras.load();
+        while (activas > maximo &&
+               !diagnostico.max_lectoras.compare_exchange_weak(maximo, activas)) {
+        }
+
+        long version = registro.version;
+        long doble_version = registro.doble_version;
+        if (doble_version != 2 * version) {
+            ++diagnostico.inconsistencias;
+        }
         if (dur_lec_us > 0) {
             std::this_thread::sleep_for(std::chrono::microseconds(dur_lec_us));
         }
+
+        --diagnostico.lectoras_activas;
         control.salir_lectura();
     }
 }
 
-void escritora(ControlRW& control, int id, long K, long dur_esc_us) {
+void escritora(ControlRW& control, Registro& registro, Diagnostico& diagnostico,
+               int id, long K, long dur_esc_us) {
     id_hebra = id;
     for (long i = 0; i < K; ++i) {
         control.entrar_escritura();
-        // Aqui voy a actualizar el registro cuando agregue R2.
+
+        int anteriores = diagnostico.escritoras_activas.fetch_add(1);
+        if (anteriores > 0 || diagnostico.lectoras_activas.load() > 0) {
+            ++diagnostico.violaciones_exclusion;
+        }
+
+        ++registro.version;
+        registro.doble_version = 2 * registro.version;
         if (dur_esc_us > 0) {
             std::this_thread::sleep_for(std::chrono::microseconds(dur_esc_us));
         }
+
+        --diagnostico.escritoras_activas;
         control.salir_escritura();
     }
 }
@@ -99,6 +138,8 @@ int main(int argc, char* argv[]) {
             throw std::invalid_argument("2EK y (L + E)K deben caber en un long.");
         }
 
+        Registro registro;
+        Diagnostico diagnostico;
         std::unique_ptr<ControlRW> control;
         if (modo == "cond") {
             auto monitor = std::make_unique<MonitorRW>(politica);
@@ -114,11 +155,13 @@ int main(int argc, char* argv[]) {
 
         try {
             for (int i = 0; i < L; ++i) {
-                hebras.emplace_back(lectora, std::ref(*control), i, K, dur_lec_us);
+                hebras.emplace_back(lectora, std::ref(*control), std::ref(registro),
+                                    std::ref(diagnostico), i, K, dur_lec_us);
             }
             for (int i = 0; i < E; ++i) {
-                hebras.emplace_back(escritora, std::ref(*control), static_cast<int>(L) + i,
-                                    K, dur_esc_us);
+                hebras.emplace_back(escritora, std::ref(*control), std::ref(registro),
+                                    std::ref(diagnostico), static_cast<int>(L) + i, K,
+                                    dur_esc_us);
             }
         } catch (const std::exception& error) {
             std::cerr << "No pude crear todas las hebras: " << error.what() << '\n';
@@ -133,8 +176,23 @@ int main(int argc, char* argv[]) {
             return 1;
         }
 
-        std::cout << "Hebras finalizadas: " << hebras.size() << '\n';
-        return 0;
+        // Reviso los resultados cuando todas las hebras terminaron.
+        long version_esperada = E * K;
+        bool correcto = registro.version == version_esperada &&
+                        registro.doble_version == 2 * version_esperada &&
+                        diagnostico.inconsistencias.load() == 0 &&
+                        diagnostico.violaciones_exclusion.load() == 0 &&
+                        diagnostico.lectoras_activas.load() == 0 &&
+                        diagnostico.escritoras_activas.load() == 0;
+
+        std::cout << "Hebras finalizadas: " << hebras.size() << '\n'
+                  << "version_final=" << registro.version << '\n'
+                  << "doble_version_final=" << registro.doble_version << '\n'
+                  << "inconsistencias=" << diagnostico.inconsistencias.load() << '\n'
+                  << "violaciones_exclusion=" << diagnostico.violaciones_exclusion.load() << '\n'
+                  << "max_lectoras_simultaneas=" << diagnostico.max_lectoras.load() << '\n'
+                  << "correcto=" << (correcto ? "SI" : "NO") << '\n';
+        return correcto ? 0 : 1;
     } catch (const std::exception& error) {
         std::cerr << "Error: " << error.what() << '\n';
         return 1;
