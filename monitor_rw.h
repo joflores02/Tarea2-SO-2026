@@ -4,6 +4,7 @@
 #include "control_rw.h"
 
 #include <mutex>
+#include <condition_variable>
 #include <vector>
 
 class MonitorRW : public ControlRW {
@@ -22,7 +23,16 @@ private:
     Politica politica;
     std::mutex m;
     std::vector<AnotacionTraza> traza;
-    // El bloque 1 agregara el estado privado de admision y de traza.
+    std::condition_variable cv_lectoras;
+    std::condition_variable cv_escritoras;
+    int lectoras_activas = 0;
+    int lectoras_esperando = 0;
+    int escritoras_esperando = 0;
+    bool escritora_activa = false;
+    bool traza_habilitada = true;
+
+    // Se llama exclusivamente con el mutex adquirido.
+    void anotar(Tipo tipo, Accion accion);
 };
 
 #endif
