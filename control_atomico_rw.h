@@ -6,6 +6,12 @@
 #include <atomic>
 #include <cstdint>
 
+struct IntentosFallidos {
+    std::uint64_t recurso_ocupado = 0;
+    std::uint64_t escritoras_esperando = 0;
+    std::uint64_t cas_fallido = 0;
+};
+
 class ControlAtomicoRW : public ControlRW {
 public:
     ControlAtomicoRW();
@@ -13,6 +19,7 @@ public:
     void salir_lectura() override;
     void entrar_escritura() override;
     void salir_escritura() override;
+    static IntentosFallidos obtener_intentos();
 
 private:
     static_assert(std::atomic<std::uint64_t>::is_always_lock_free);
@@ -26,6 +33,8 @@ private:
         mascara_lectoras << 11;
 
     std::atomic<std::uint64_t> estado{0};
+    // Cada hebra mantiene sus contadores separados del estado de admision.
+    static thread_local IntentosFallidos intentos;
 };
 
 #endif
