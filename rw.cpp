@@ -237,7 +237,12 @@ int main(int argc, char* argv[]) {
         double cpu_ms = (cpu_fin.tv_sec - cpu_inicio.tv_sec) * 1000.0 +
                         (cpu_fin.tv_nsec - cpu_inicio.tv_nsec) / 1000000.0;
 
-        std::cout << "Hebras finalizadas: " << hebras.size() << '\n'
+        std::cout << "modo=" << modo << '\n'
+                  << "politica=" << nombre_politica << '\n'
+                  << "operaciones_lectura=" << L * K << '\n'
+                  << "operaciones_escritura=" << E * K << '\n'
+                  << "operaciones_totales=" << (L + E) * K << '\n'
+                  << "Hebras finalizadas: " << hebras.size() << '\n'
                   << "version_final=" << registro.version << '\n'
                   << "doble_version_final=" << registro.doble_version << '\n'
                   << "inconsistencias=" << diagnostico.inconsistencias.load() << '\n'
