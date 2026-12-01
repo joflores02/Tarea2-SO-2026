@@ -3,6 +3,9 @@
 
 #include "control_rw.h"
 
+#include <atomic>
+#include <cstdint>
+
 class ControlAtomicoRW : public ControlRW {
 public:
     ControlAtomicoRW();
@@ -12,7 +15,17 @@ public:
     void salir_escritura() override;
 
 private:
-    // El bloque 2 definira la palabra atomica y su comprobacion de R9.
+    static_assert(std::atomic<std::uint64_t>::is_always_lock_free);
+
+    // Bits 0-9: lectoras. Bit 10: escritora activa. Bits 11-20: escritoras esperando.
+    // Bits 21-63 sin uso. Cada contador admite 1023. L + E <= 1000 evita desbordamientos.
+    static constexpr std::uint64_t mascara_lectoras = (std::uint64_t{1} << 10) - 1;
+    static constexpr std::uint64_t escritora_activa = std::uint64_t{1} << 10;
+    static constexpr std::uint64_t una_escritora_esperando = std::uint64_t{1} << 11;
+    static constexpr std::uint64_t mascara_escritoras_esperando =
+        mascara_lectoras << 11;
+
+    std::atomic<std::uint64_t> estado{0};
 };
 
 #endif
