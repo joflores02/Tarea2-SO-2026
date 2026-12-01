@@ -4,7 +4,6 @@
 #include <atomic>
 #include <chrono>
 #include <exception>
-#include <functional>
 #include <iostream>
 #include <limits>
 #include <memory>
@@ -151,17 +150,22 @@ int main(int argc, char* argv[]) {
 
         std::vector<std::thread> hebras;
         hebras.reserve(L + E);
+        std::vector<IntentosFallidos> intentos(L + E);
         bool creacion_ok = true;
 
         try {
             for (int i = 0; i < L; ++i) {
-                hebras.emplace_back(lectora, std::ref(*control), std::ref(registro),
-                                    std::ref(diagnostico), i, K, dur_lec_us);
+                hebras.emplace_back([&, i] {
+                    lectora(*control, registro, diagnostico, i, K, dur_lec_us);
+                    intentos[i] = ControlAtomicoRW::obtener_intentos();
+                });
             }
             for (int i = 0; i < E; ++i) {
-                hebras.emplace_back(escritora, std::ref(*control), std::ref(registro),
-                                    std::ref(diagnostico), static_cast<int>(L) + i, K,
-                                    dur_esc_us);
+                int id = static_cast<int>(L) + i;
+                hebras.emplace_back([&, id] {
+                    escritora(*control, registro, diagnostico, id, K, dur_esc_us);
+                    intentos[id] = ControlAtomicoRW::obtener_intentos();
+                });
             }
         } catch (const std::exception& error) {
             std::cerr << "No pude crear todas las hebras: " << error.what() << '\n';
@@ -192,6 +196,17 @@ int main(int argc, char* argv[]) {
                   << "violaciones_exclusion=" << diagnostico.violaciones_exclusion.load() << '\n'
                   << "max_lectoras_simultaneas=" << diagnostico.max_lectoras.load() << '\n'
                   << "correcto=" << (correcto ? "SI" : "NO") << '\n';
+        if (modo == "atomic") {
+            IntentosFallidos total;
+            for (const auto& hebra : intentos) {
+                total.recurso_ocupado += hebra.recurso_ocupado;
+                total.escritoras_esperando += hebra.escritoras_esperando;
+                total.cas_fallido += hebra.cas_fallido;
+            }
+            std::cout << "fallos_recurso_ocupado=" << total.recurso_ocupado << '\n'
+                      << "fallos_escritoras_esperando=" << total.escritoras_esperando << '\n'
+                      << "fallos_cas=" << total.cas_fallido << '\n';
+        }
         return correcto ? 0 : 1;
     } catch (const std::exception& error) {
         std::cerr << "Error: " << error.what() << '\n';
