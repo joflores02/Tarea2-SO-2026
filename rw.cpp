@@ -4,12 +4,14 @@
 #include <atomic>
 #include <chrono>
 #include <exception>
+#include <iomanip>
 #include <iostream>
 #include <limits>
 #include <memory>
 #include <stdexcept>
 #include <string>
 #include <thread>
+#include <time.h>
 #include <utility>
 #include <vector>
 
@@ -23,6 +25,20 @@ struct Diagnostico {
     std::atomic<long> violaciones_exclusion{0};
 };
 
+struct EstadisticasEspera {
+    double total_us = 0;
+    double maximo_us = 0;
+};
+
+void registrar_espera(EstadisticasEspera& espera,
+                      std::chrono::steady_clock::duration duracion) {
+    double microsegundos = std::chrono::duration<double, std::micro>(duracion).count();
+    espera.total_us += microsegundos;
+    if (microsegundos > espera.maximo_us) {
+        espera.maximo_us = microsegundos;
+    }
+}
+
 long leer_numero(const char* texto) {
     std::string numero = texto;
     if (numero.empty() || numero.find_first_not_of("0123456789") != std::string::npos) {
@@ -32,10 +48,13 @@ long leer_numero(const char* texto) {
 }
 
 void lectora(ControlRW& control, Registro& registro, Diagnostico& diagnostico,
-             int id, long K, long dur_lec_us) {
+             EstadisticasEspera& espera, int id, long K, long dur_lec_us) {
     id_hebra = id;
     for (long i = 0; i < K; ++i) {
+        auto inicio = std::chrono::steady_clock::now();
         control.entrar_lectura();
+        auto fin = std::chrono::steady_clock::now();
+        registrar_espera(espera, fin - inicio);
 
         // Estos contadores solo revisan lo que pasa despues de entrar.
         int activas = diagnostico.lectoras_activas.fetch_add(1) + 1;
@@ -64,10 +83,13 @@ void lectora(ControlRW& control, Registro& registro, Diagnostico& diagnostico,
 }
 
 void escritora(ControlRW& control, Registro& registro, Diagnostico& diagnostico,
-               int id, long K, long dur_esc_us) {
+               EstadisticasEspera& espera, int id, long K, long dur_esc_us) {
     id_hebra = id;
     for (long i = 0; i < K; ++i) {
+        auto inicio = std::chrono::steady_clock::now();
         control.entrar_escritura();
+        auto fin = std::chrono::steady_clock::now();
+        registrar_espera(espera, fin - inicio);
 
         int anteriores = diagnostico.escritoras_activas.fetch_add(1);
         if (anteriores > 0 || diagnostico.lectoras_activas.load() > 0) {
@@ -151,19 +173,27 @@ int main(int argc, char* argv[]) {
         std::vector<std::thread> hebras;
         hebras.reserve(L + E);
         std::vector<IntentosFallidos> intentos(L + E);
+        std::vector<EstadisticasEspera> esperas(L + E);
         bool creacion_ok = true;
+
+        // La misma region incluye la creacion y la espera de todas las hebras.
+        timespec cpu_inicio{};
+        if (clock_gettime(CLOCK_PROCESS_CPUTIME_ID, &cpu_inicio) != 0) {
+            throw std::runtime_error("No se pudo medir el tiempo de CPU.");
+        }
+        auto inicio = std::chrono::steady_clock::now();
 
         try {
             for (int i = 0; i < L; ++i) {
                 hebras.emplace_back([&, i] {
-                    lectora(*control, registro, diagnostico, i, K, dur_lec_us);
+                    lectora(*control, registro, diagnostico, esperas[i], i, K, dur_lec_us);
                     intentos[i] = ControlAtomicoRW::obtener_intentos();
                 });
             }
             for (int i = 0; i < E; ++i) {
                 int id = static_cast<int>(L) + i;
                 hebras.emplace_back([&, id] {
-                    escritora(*control, registro, diagnostico, id, K, dur_esc_us);
+                    escritora(*control, registro, diagnostico, esperas[id], id, K, dur_esc_us);
                     intentos[id] = ControlAtomicoRW::obtener_intentos();
                 });
             }
@@ -175,6 +205,11 @@ int main(int argc, char* argv[]) {
         // Espero tambien a las que ya se crearon si alguna fallo.
         for (auto& hebra : hebras) {
             hebra.join();
+        }
+        auto fin = std::chrono::steady_clock::now();
+        timespec cpu_fin{};
+        if (clock_gettime(CLOCK_PROCESS_CPUTIME_ID, &cpu_fin) != 0) {
+            throw std::runtime_error("No se pudo medir el tiempo de CPU.");
         }
         if (!creacion_ok) {
             return 1;
@@ -189,6 +224,19 @@ int main(int argc, char* argv[]) {
                         diagnostico.lectoras_activas.load() == 0 &&
                         diagnostico.escritoras_activas.load() == 0;
 
+        EstadisticasEspera espera_lectoras;
+        EstadisticasEspera espera_escritoras;
+        for (int i = 0; i < L + E; ++i) {
+            auto& grupo = i < L ? espera_lectoras : espera_escritoras;
+            grupo.total_us += esperas[i].total_us;
+            if (esperas[i].maximo_us > grupo.maximo_us) {
+                grupo.maximo_us = esperas[i].maximo_us;
+            }
+        }
+        double pared_ms = std::chrono::duration<double, std::milli>(fin - inicio).count();
+        double cpu_ms = (cpu_fin.tv_sec - cpu_inicio.tv_sec) * 1000.0 +
+                        (cpu_fin.tv_nsec - cpu_inicio.tv_nsec) / 1000000.0;
+
         std::cout << "Hebras finalizadas: " << hebras.size() << '\n'
                   << "version_final=" << registro.version << '\n'
                   << "doble_version_final=" << registro.doble_version << '\n'
@@ -196,6 +244,13 @@ int main(int argc, char* argv[]) {
                   << "violaciones_exclusion=" << diagnostico.violaciones_exclusion.load() << '\n'
                   << "max_lectoras_simultaneas=" << diagnostico.max_lectoras.load() << '\n'
                   << "correcto=" << (correcto ? "SI" : "NO") << '\n';
+        std::cout << std::fixed << std::setprecision(3)
+                  << "tiempo_pared_ms=" << pared_ms << '\n'
+                  << "tiempo_cpu_ms=" << cpu_ms << '\n'
+                  << "espera_lectoras_prom_us=" << espera_lectoras.total_us / (L * K) << '\n'
+                  << "espera_lectoras_max_us=" << espera_lectoras.maximo_us << '\n'
+                  << "espera_escritoras_prom_us=" << espera_escritoras.total_us / (E * K) << '\n'
+                  << "espera_escritoras_max_us=" << espera_escritoras.maximo_us << '\n';
         if (modo == "atomic") {
             IntentosFallidos total;
             for (const auto& hebra : intentos) {

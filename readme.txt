@@ -19,5 +19,11 @@ Ejemplos:
   ./rw cond lectores 6 2 100 200 500
   ./rw atomic escritores 6 2 100 200 500
 
+Mediciones E2: usar notraza y repetir cada caso cinco veces.
+Para el caso 8 lectoras, 8 escritoras y duraciones 0, usar K = 10000.
+Se muestran tiempos de pared y CPU en ms y esperas promedio y máximas en us.
+El tiempo de CPU incluye a todas las hebras del proceso.
+La comparación E2 requiere cond escritores, todavía pendiente.
+
 Eliminar el ejecutable generado:
   make clean
