@@ -6,6 +6,7 @@
 #include <mutex>
 #include <condition_variable>
 #include <vector>
+#include <unordered_map>
 
 class MonitorRW : public ControlRW {
 public:
@@ -31,8 +32,16 @@ private:
     bool escritora_activa = false;
     bool traza_habilitada = true;
 
+    // Estado FIFO, protegido por m.
+    std::condition_variable cv_fifo;
+    long siguiente_turno = 0;
+    long turno_admitir = 0;
+    std::unordered_map<int, long> turnos_activos;
+
+    long turno_salida();
+
     // Se llama exclusivamente con el mutex adquirido.
-    void anotar(Tipo tipo, Accion accion);
+    void anotar(Tipo tipo, Accion accion, long turno = -1);
 };
 
 #endif
