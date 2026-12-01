@@ -19,6 +19,7 @@
 *.dll
 
 # Executables and debug files
+/rw
 *.exe
 *.out
 *.app
@@ -28,3 +29,6 @@
 # Build directories
 build/
 cmake-build-*/
+
+# Resultados locales
+/resultados/

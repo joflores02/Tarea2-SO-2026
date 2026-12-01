@@ -9,7 +9,7 @@ Compilar:
 Ejecutar:
   ./rw <modo> <politica> <L> <E> <K> <dur_lec_us> <dur_esc_us> [notraza]
 
-Combinaciones disponibles: cond lectores y atomic escritores.
+Combinaciones disponibles: cond lectores, cond escritores, cond fifo y atomic escritores.
 L y E: cantidades de lectoras y escritoras, ambas al menos 1 y con suma hasta 1000.
 K: operaciones por hebra, al menos 1.
 Duraciones: microsegundos, al menos 0. Con 0 no se realiza pausa.
@@ -23,7 +23,14 @@ Mediciones E2: usar notraza y repetir cada caso cinco veces.
 Para el caso 8 lectoras, 8 escritoras y duraciones 0, usar K = 10000.
 Se muestran tiempos de pared y CPU en ms y esperas promedio y máximas en us.
 El tiempo de CPU incluye a todas las hebras del proceso.
-La comparación E2 requiere cond escritores, todavía pendiente.
+
+Repetir E2 automáticamente (requiere Python 3, sin paquetes adicionales):
+  make
+  python3 pruebas/ejecutar_e2.py --ejecutable ./rw --commit "$(git rev-parse HEAD)"
+
+El script realiza 50 ejecuciones y guarda las salidas y los promedios en
+resultados/e2.json, excluido de Git. No sobrescribe resultados existentes.
+Para otra ejecución, indicar una ruta nueva con --salida resultados/e2_otro.json.
 
 Eliminar el ejecutable generado:
   make clean
