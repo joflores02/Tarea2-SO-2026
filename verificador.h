@@ -5,7 +5,6 @@
 
 #include <vector>
 
-// Propuesta de retorno: los dos datos que necesita el resumen de ejecucion.
 struct ResultadoVerificacion {
     bool politica_ok;
     long evidencia;

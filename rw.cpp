@@ -1,5 +1,6 @@
 #include "control_atomico_rw.h"
 #include "monitor_rw.h"
+#include "verificador.h"
 
 #include <atomic>
 #include <chrono>
@@ -224,6 +225,15 @@ int main(int argc, char* argv[]) {
                         diagnostico.lectoras_activas.load() == 0 &&
                         diagnostico.escritoras_activas.load() == 0;
 
+        // Verifico la politica despues de los join() y fuera de la medicion.
+        bool verificar = modo == "cond" && traza_habilitada;
+        ResultadoVerificacion resultado{true, 0};
+        if (verificar) {
+            auto& monitor = static_cast<MonitorRW&>(*control);
+            resultado = verificar_traza(monitor.obtener_traza(), politica);
+            correcto = correcto && resultado.politica_ok;
+        }
+
         EstadisticasEspera espera_lectoras;
         EstadisticasEspera espera_escritoras;
         for (int i = 0; i < L + E; ++i) {
@@ -249,6 +259,10 @@ int main(int argc, char* argv[]) {
                   << "violaciones_exclusion=" << diagnostico.violaciones_exclusion.load() << '\n'
                   << "max_lectoras_simultaneas=" << diagnostico.max_lectoras.load() << '\n'
                   << "correcto=" << (correcto ? "SI" : "NO") << '\n';
+        if (verificar) {
+            std::cout << "politica_ok=" << (resultado.politica_ok ? "SI" : "NO") << '\n'
+                      << "evidencia=" << resultado.evidencia << '\n';
+        }
         std::cout << std::fixed << std::setprecision(3)
                   << "tiempo_pared_ms=" << pared_ms << '\n'
                   << "tiempo_cpu_ms=" << cpu_ms << '\n'
