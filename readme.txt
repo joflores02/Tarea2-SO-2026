@@ -42,5 +42,7 @@ El script realiza 50 ejecuciones y guarda las salidas y los promedios en
 resultados/e2.json, excluido de Git. No sobrescribe resultados existentes.
 Para otra ejecución, indicar una ruta nueva con --salida resultados/e2_otro.json.
 
+Adicionalmente existe el script generar_trazas.py que es una version reducida de E1 para extrer trazas de E5 para evidenciar las politicas
+
 Eliminar el ejecutable generado:
   make clean

@@ -29,6 +29,3 @@
 # Build directories
 build/
 cmake-build-*/
-
-# Resultados locales
-/resultados/

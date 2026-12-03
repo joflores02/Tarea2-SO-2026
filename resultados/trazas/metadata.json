@@ -1,0 +1,110 @@
+{
+  "estado": "completo",
+  "fecha_utc": "2026-12-03T02:09:18.432874+00:00",
+  "commit": "8f5c2b114ed49e0ba40376b2eb57112aaa4a99f6",
+  "sha256_ejecutable": "2855f7fb2442234011f3c49e0d6fb7377352a0e9ee4eb072d39728431bfc3ccb",
+  "ejecuciones": [
+    {
+      "fecha_utc": "2026-12-03T02:09:18.691983+00:00",
+      "caso": "C5",
+      "modo": "cond",
+      "politica": "lectores",
+      "comando": [
+        "cond",
+        "lectores",
+        "8",
+        "1",
+        "200",
+        "1000",
+        "100"
+      ],
+      "archivo": "lectores.tsv",
+      "codigo_salida": 0,
+      "salida": "modo=cond\npolitica=lectores\noperaciones_lectura=1600\noperaciones_escritura=200\noperaciones_totales=1800\nHebras finalizadas: 9\nversion_final=200\ndoble_version_final=400\ninconsistencias=0\nviolaciones_exclusion=0\nmax_lectoras_simultaneas=8\ncorrecto=SI\npolitica_ok=SI\nevidencia=1592\ntiempo_pared_ms=244.060\ntiempo_cpu_ms=17.237\nespera_lectoras_prom_us=0.373\nespera_lectoras_max_us=163.179\nespera_escritoras_prom_us=1057.927\nespera_escritoras_max_us=211558.008\n",
+      "errores": "",
+      "metricas": {
+        "operaciones_lectura": 1600,
+        "operaciones_escritura": 200,
+        "operaciones_totales": 1800,
+        "version_final": 200,
+        "doble_version_final": 400,
+        "inconsistencias": 0,
+        "violaciones_exclusion": 0,
+        "max_lectoras_simultaneas": 8,
+        "correcto": "SI",
+        "politica_ok": "SI",
+        "evidencia": 1592
+      },
+      "anotaciones": 5400,
+      "sha256_traza": "9e39e311455d91c8c5d8ef2be96496ba2238053c88de42136d2b2504d311d3b2"
+    },
+    {
+      "fecha_utc": "2026-12-03T02:09:19.132469+00:00",
+      "caso": "C5",
+      "modo": "cond",
+      "politica": "escritores",
+      "comando": [
+        "cond",
+        "escritores",
+        "8",
+        "1",
+        "200",
+        "1000",
+        "100"
+      ],
+      "archivo": "escritores.tsv",
+      "codigo_salida": 0,
+      "salida": "modo=cond\npolitica=escritores\noperaciones_lectura=1600\noperaciones_escritura=200\noperaciones_totales=1800\nHebras finalizadas: 9\nversion_final=200\ndoble_version_final=400\ninconsistencias=0\nviolaciones_exclusion=0\nmax_lectoras_simultaneas=8\ncorrecto=SI\npolitica_ok=SI\nevidencia=260\ntiempo_pared_ms=413.736\ntiempo_cpu_ms=66.074\nespera_lectoras_prom_us=971.148\nespera_lectoras_max_us=42003.483\nespera_escritoras_prom_us=905.315\nespera_escritoras_max_us=1127.270\n",
+      "errores": "",
+      "metricas": {
+        "operaciones_lectura": 1600,
+        "operaciones_escritura": 200,
+        "operaciones_totales": 1800,
+        "version_final": 200,
+        "doble_version_final": 400,
+        "inconsistencias": 0,
+        "violaciones_exclusion": 0,
+        "max_lectoras_simultaneas": 8,
+        "correcto": "SI",
+        "politica_ok": "SI",
+        "evidencia": 260
+      },
+      "anotaciones": 5400,
+      "sha256_traza": "3010c532d71fa63526407cf238874d569171cca99010731bc48f08cce10de9e8"
+    },
+    {
+      "fecha_utc": "2026-12-03T02:09:19.498390+00:00",
+      "caso": "C5",
+      "modo": "cond",
+      "politica": "fifo",
+      "comando": [
+        "cond",
+        "fifo",
+        "8",
+        "1",
+        "200",
+        "1000",
+        "100"
+      ],
+      "archivo": "fifo.tsv",
+      "codigo_salida": 0,
+      "salida": "modo=cond\npolitica=fifo\noperaciones_lectura=1600\noperaciones_escritura=200\noperaciones_totales=1800\nHebras finalizadas: 9\nversion_final=200\ndoble_version_final=400\ninconsistencias=0\nviolaciones_exclusion=0\nmax_lectoras_simultaneas=8\ncorrecto=SI\npolitica_ok=SI\nevidencia=1400\ntiempo_pared_ms=339.049\ntiempo_cpu_ms=215.443\nespera_lectoras_prom_us=640.969\nespera_lectoras_max_us=1108.203\nespera_escritoras_prom_us=1454.660\nespera_escritoras_max_us=3596.316\n",
+      "errores": "",
+      "metricas": {
+        "operaciones_lectura": 1600,
+        "operaciones_escritura": 200,
+        "operaciones_totales": 1800,
+        "version_final": 200,
+        "doble_version_final": 400,
+        "inconsistencias": 0,
+        "violaciones_exclusion": 0,
+        "max_lectoras_simultaneas": 8,
+        "correcto": "SI",
+        "politica_ok": "SI",
+        "evidencia": 1400
+      },
+      "anotaciones": 5400,
+      "sha256_traza": "9d988bc86acf6dedd3d92cd6ed2c5fd38404eddda50669524c527d9c07907639"
+    }
+  ]
+}
