@@ -1,10 +1,15 @@
+// Script complementario. Es una version reducida de E1 para obtener algunas evidencias de las trazas
+
 #include "control_atomico_rw.h"
 #include "monitor_rw.h"
 #include "verificador.h"
 
 #include <atomic>
 #include <chrono>
+#include <cstddef>
+#include <cstdlib>
 #include <exception>
+#include <fstream>
 #include <iomanip>
 #include <iostream>
 #include <limits>
@@ -230,8 +235,33 @@ int main(int argc, char* argv[]) {
         ResultadoVerificacion resultado{true, 0};
         if (verificar) {
             auto& monitor = static_cast<MonitorRW&>(*control);
-            resultado = verificar_traza(monitor.obtener_traza(), politica);
+            const auto traza = monitor.obtener_traza();
+            resultado = verificar_traza(traza, politica);
             correcto = correcto && resultado.politica_ok;
+
+            // Exportacion opcional de la traza, fuera de la medicion.
+            if (const char* ruta = std::getenv("RW_TRAZA_ARCHIVO")) {
+                std::ofstream archivo(ruta);
+                if (!archivo) {
+                    throw std::runtime_error("No se pudo abrir el archivo de traza.");
+                }
+
+                archivo << "anotacion\thebra\ttipo\taccion\tturno\n";
+                for (std::size_t i = 0; i < traza.size(); ++i) {
+                    const auto& a = traza[i];
+                    const char* tipo = a.tipo == Tipo::Lectora ? "Lectora" : "Escritora";
+                    const char* accion = a.accion == Accion::Pide ? "Pide" :
+                                         a.accion == Accion::Entra ? "Entra" : "Sale";
+
+                    archivo << i << '\t' << a.hebra << '\t' << tipo << '\t'
+                            << accion << '\t' << a.turno << '\n';
+                }
+
+                archivo.close();
+                if (!archivo) {
+                    throw std::runtime_error("No se pudo escribir la traza completa.");
+                }
+            }
         }
 
         EstadisticasEspera espera_lectoras;
