@@ -1,0 +1,3104 @@
+{
+  "estado": "completo",
+  "fecha_utc": "2026-12-01T21:14:13.835198+00:00",
+  "commit": "1aac3021369d6d4896e479bf13419c60cf6a3775",
+  "entorno": {
+    "sistema": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+    "cpu": "13th Gen Intel(R) Core(TM) i7-13620H",
+    "cpus_logicas": 16,
+    "cpus_disponibles": 16,
+    "compilador": "g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+    "makefile": "CXX = g++\nCXXFLAGS = -std=c++17 -O2 -Wall -Wextra -pthread\nFUENTES = rw.cpp monitor_rw.cpp control_atomico_rw.cpp\nCABECERAS = control_rw.h monitor_rw.h control_atomico_rw.h\n\n.PHONY: all clean\n\nall: rw\n\nrw: $(FUENTES) $(CABECERAS)\n\t$(CXX) $(CXXFLAGS) $(FUENTES) -o $@\n\nclean:\n\t$(RM) rw\n"
+  },
+  "metodo": {
+    "politica": "escritores",
+    "traza": false,
+    "repeticiones": 5,
+    "orden": "Secuencial. Se alterna el primer modo en cada repeticion",
+    "maximos": "El resumen promedia los maximos de cada ejecucion"
+  },
+  "ejecuciones": [
+    {
+      "caso": "C1",
+      "modo": "cond",
+      "repeticion": 1,
+      "L": 1,
+      "E": 1,
+      "K": 20,
+      "dur_lec_us": 500,
+      "dur_esc_us": 500,
+      "comando": [
+        "cond",
+        "escritores",
+        "1",
+        "1",
+        "20",
+        "500",
+        "500",
+        "notraza"
+      ],
+      "codigo_salida": 0,
+      "salida": "modo=cond\npolitica=escritores\noperaciones_lectura=20\noperaciones_escritura=20\noperaciones_totales=40\nHebras finalizadas: 2\nversion_final=20\ndoble_version_final=40\ninconsistencias=0\nviolaciones_exclusion=0\nmax_lectoras_simultaneas=1\ncorrecto=SI\ntiempo_pared_ms=26.575\ntiempo_cpu_ms=2.610\nespera_lectoras_prom_us=669.931\nespera_lectoras_max_us=13392.221\nespera_escritoras_prom_us=34.482\nespera_escritoras_max_us=682.313\n",
+      "errores": "",
+      "metricas": {
+        "operaciones_lectura": 20,
+        "operaciones_escritura": 20,
+        "operaciones_totales": 40,
+        "version_final": 20,
+        "doble_version_final": 40,
+        "inconsistencias": 0,
+        "violaciones_exclusion": 0,
+        "max_lectoras_simultaneas": 1,
+        "tiempo_pared_ms": 26.575,
+        "tiempo_cpu_ms": 2.61,
+        "espera_lectoras_prom_us": 669.931,
+        "espera_lectoras_max_us": 13392.221,
+        "espera_escritoras_prom_us": 34.482,
+        "espera_escritoras_max_us": 682.313
+      }
+    },
+    {
+      "caso": "C1",
+      "modo": "atomic",
+      "repeticion": 1,
+      "L": 1,
+      "E": 1,
+      "K": 20,
+      "dur_lec_us": 500,
+      "dur_esc_us": 500,
+      "comando": [
+        "atomic",
+        "escritores",
+        "1",
+        "1",
+        "20",
+        "500",
+        "500",
+        "notraza"
+      ],
+      "codigo_salida": 0,
+      "salida": "modo=atomic\npolitica=escritores\noperaciones_lectura=20\noperaciones_escritura=20\noperaciones_totales=40\nHebras finalizadas: 2\nversion_final=20\ndoble_version_final=40\ninconsistencias=0\nviolaciones_exclusion=0\nmax_lectoras_simultaneas=1\ncorrecto=SI\ntiempo_pared_ms=27.131\ntiempo_cpu_ms=26.938\nespera_lectoras_prom_us=663.244\nespera_lectoras_max_us=1328.986\nespera_escritoras_prom_us=600.585\nespera_escritoras_max_us=765.233\nfallos_recurso_ocupado=37881\nfallos_escritoras_esperando=121\nfallos_cas=0\n",
+      "errores": "",
+      "metricas": {
+        "operaciones_lectura": 20,
+        "operaciones_escritura": 20,
+        "operaciones_totales": 40,
+        "version_final": 20,
+        "doble_version_final": 40,
+        "inconsistencias": 0,
+        "violaciones_exclusion": 0,
+        "max_lectoras_simultaneas": 1,
+        "tiempo_pared_ms": 27.131,
+        "tiempo_cpu_ms": 26.938,
+        "espera_lectoras_prom_us": 663.244,
+        "espera_lectoras_max_us": 1328.986,
+        "espera_escritoras_prom_us": 600.585,
+        "espera_escritoras_max_us": 765.233,
+        "fallos_recurso_ocupado": 37881,
+        "fallos_escritoras_esperando": 121,
+        "fallos_cas": 0,
+        "fallos_totales": 38002
+      }
+    },
+    {
+      "caso": "C1",
+      "modo": "atomic",
+      "repeticion": 2,
+      "L": 1,
+      "E": 1,
+      "K": 20,
+      "dur_lec_us": 500,
+      "dur_esc_us": 500,
+      "comando": [
+        "atomic",
+        "escritores",
+        "1",
+        "1",
+        "20",
+        "500",
+        "500",
+        "notraza"
+      ],
+      "codigo_salida": 0,
+      "salida": "modo=atomic\npolitica=escritores\noperaciones_lectura=20\noperaciones_escritura=20\noperaciones_totales=40\nHebras finalizadas: 2\nversion_final=20\ndoble_version_final=40\ninconsistencias=0\nviolaciones_exclusion=0\nmax_lectoras_simultaneas=1\ncorrecto=SI\ntiempo_pared_ms=27.405\ntiempo_cpu_ms=27.414\nespera_lectoras_prom_us=646.610\nespera_lectoras_max_us=1852.677\nespera_escritoras_prom_us=632.434\nespera_escritoras_max_us=1052.813\nfallos_recurso_ocupado=41023\nfallos_escritoras_esperando=186\nfallos_cas=0\n",
+      "errores": "",
+      "metricas": {
+        "operaciones_lectura": 20,
+        "operaciones_escritura": 20,
+        "operaciones_totales": 40,
+        "version_final": 20,
+        "doble_version_final": 40,
+        "inconsistencias": 0,
+        "violaciones_exclusion": 0,
+        "max_lectoras_simultaneas": 1,
+        "tiempo_pared_ms": 27.405,
+        "tiempo_cpu_ms": 27.414,
+        "espera_lectoras_prom_us": 646.61,
+        "espera_lectoras_max_us": 1852.677,
+        "espera_escritoras_prom_us": 632.434,
+        "espera_escritoras_max_us": 1052.813,
+        "fallos_recurso_ocupado": 41023,
+        "fallos_escritoras_esperando": 186,
+        "fallos_cas": 0,
+        "fallos_totales": 41209
+      }
+    },
+    {
+      "caso": "C1",
+      "modo": "cond",
+      "repeticion": 2,
+      "L": 1,
+      "E": 1,
+      "K": 20,
+      "dur_lec_us": 500,
+      "dur_esc_us": 500,
+      "comando": [
+        "cond",
+        "escritores",
+        "1",
+        "1",
+        "20",
+        "500",
+        "500",
+        "notraza"
+      ],
+      "codigo_salida": 0,
+      "salida": "modo=cond\npolitica=escritores\noperaciones_lectura=20\noperaciones_escritura=20\noperaciones_totales=40\nHebras finalizadas: 2\nversion_final=20\ndoble_version_final=40\ninconsistencias=0\nviolaciones_exclusion=0\nmax_lectoras_simultaneas=1\ncorrecto=SI\ntiempo_pared_ms=28.002\ntiempo_cpu_ms=3.316\nespera_lectoras_prom_us=734.882\nespera_lectoras_max_us=14690.422\nespera_escritoras_prom_us=34.672\nespera_escritoras_max_us=683.952\n",
+      "errores": "",
+      "metricas": {
+        "operaciones_lectura": 20,
+        "operaciones_escritura": 20,
+        "operaciones_totales": 40,
+        "version_final": 20,
+        "doble_version_final": 40,
+        "inconsistencias": 0,
+        "violaciones_exclusion": 0,
+        "max_lectoras_simultaneas": 1,
+        "tiempo_pared_ms": 28.002,
+        "tiempo_cpu_ms": 3.316,
+        "espera_lectoras_prom_us": 734.882,
+        "espera_lectoras_max_us": 14690.422,
+        "espera_escritoras_prom_us": 34.672,
+        "espera_escritoras_max_us": 683.952
+      }
+    },
+    {
+      "caso": "C1",
+      "modo": "cond",
+      "repeticion": 3,
+      "L": 1,
+      "E": 1,
+      "K": 20,
+      "dur_lec_us": 500,
+      "dur_esc_us": 500,
+      "comando": [
+        "cond",
+        "escritores",
+        "1",
+        "1",
+        "20",
+        "500",
+        "500",
+        "notraza"
+      ],
+      "codigo_salida": 0,
+      "salida": "modo=cond\npolitica=escritores\noperaciones_lectura=20\noperaciones_escritura=20\noperaciones_totales=40\nHebras finalizadas: 2\nversion_final=20\ndoble_version_final=40\ninconsistencias=0\nviolaciones_exclusion=0\nmax_lectoras_simultaneas=1\ncorrecto=SI\ntiempo_pared_ms=27.140\ntiempo_cpu_ms=2.707\nespera_lectoras_prom_us=663.969\nespera_lectoras_max_us=13271.000\nespera_escritoras_prom_us=36.832\nespera_escritoras_max_us=729.659\n",
+      "errores": "",
+      "metricas": {
+        "operaciones_lectura": 20,
+        "operaciones_escritura": 20,
+        "operaciones_totales": 40,
+        "version_final": 20,
+        "doble_version_final": 40,
+        "inconsistencias": 0,
+        "violaciones_exclusion": 0,
+        "max_lectoras_simultaneas": 1,
+        "tiempo_pared_ms": 27.14,
+        "tiempo_cpu_ms": 2.707,
+        "espera_lectoras_prom_us": 663.969,
+        "espera_lectoras_max_us": 13271.0,
+        "espera_escritoras_prom_us": 36.832,
+        "espera_escritoras_max_us": 729.659
+      }
+    },
+    {
+      "caso": "C1",
+      "modo": "atomic",
+      "repeticion": 3,
+      "L": 1,
+      "E": 1,
+      "K": 20,
+      "dur_lec_us": 500,
+      "dur_esc_us": 500,
+      "comando": [
+        "atomic",
+        "escritores",
+        "1",
+        "1",
+        "20",
+        "500",
+        "500",
+        "notraza"
+      ],
+      "codigo_salida": 0,
+      "salida": "modo=atomic\npolitica=escritores\noperaciones_lectura=20\noperaciones_escritura=20\noperaciones_totales=40\nHebras finalizadas: 2\nversion_final=20\ndoble_version_final=40\ninconsistencias=0\nviolaciones_exclusion=0\nmax_lectoras_simultaneas=1\ncorrecto=SI\ntiempo_pared_ms=27.640\ntiempo_cpu_ms=27.199\nespera_lectoras_prom_us=695.515\nespera_lectoras_max_us=1797.786\nespera_escritoras_prom_us=582.706\nespera_escritoras_max_us=771.128\nfallos_recurso_ocupado=40389\nfallos_escritoras_esperando=17\nfallos_cas=2\n",
+      "errores": "",
+      "metricas": {
+        "operaciones_lectura": 20,
+        "operaciones_escritura": 20,
+        "operaciones_totales": 40,
+        "version_final": 20,
+        "doble_version_final": 40,
+        "inconsistencias": 0,
+        "violaciones_exclusion": 0,
+        "max_lectoras_simultaneas": 1,
+        "tiempo_pared_ms": 27.64,
+        "tiempo_cpu_ms": 27.199,
+        "espera_lectoras_prom_us": 695.515,
+        "espera_lectoras_max_us": 1797.786,
+        "espera_escritoras_prom_us": 582.706,
+        "espera_escritoras_max_us": 771.128,
+        "fallos_recurso_ocupado": 40389,
+        "fallos_escritoras_esperando": 17,
+        "fallos_cas": 2,
+        "fallos_totales": 40408
+      }
+    },
+    {
+      "caso": "C1",
+      "modo": "atomic",
+      "repeticion": 4,
+      "L": 1,
+      "E": 1,
+      "K": 20,
+      "dur_lec_us": 500,
+      "dur_esc_us": 500,
+      "comando": [
+        "atomic",
+        "escritores",
+        "1",
+        "1",
+        "20",
+        "500",
+        "500",
+        "notraza"
+      ],
+      "codigo_salida": 0,
+      "salida": "modo=atomic\npolitica=escritores\noperaciones_lectura=20\noperaciones_escritura=20\noperaciones_totales=40\nHebras finalizadas: 2\nversion_final=20\ndoble_version_final=40\ninconsistencias=0\nviolaciones_exclusion=0\nmax_lectoras_simultaneas=1\ncorrecto=SI\ntiempo_pared_ms=26.909\ntiempo_cpu_ms=25.917\nespera_lectoras_prom_us=635.268\nespera_lectoras_max_us=1812.544\nespera_escritoras_prom_us=566.759\nespera_escritoras_max_us=1407.251\nfallos_recurso_ocupado=31057\nfallos_escritoras_esperando=52\nfallos_cas=0\n",
+      "errores": "",
+      "metricas": {
+        "operaciones_lectura": 20,
+        "operaciones_escritura": 20,
+        "operaciones_totales": 40,
+        "version_final": 20,
+        "doble_version_final": 40,
+        "inconsistencias": 0,
+        "violaciones_exclusion": 0,
+        "max_lectoras_simultaneas": 1,
+        "tiempo_pared_ms": 26.909,
+        "tiempo_cpu_ms": 25.917,
+        "espera_lectoras_prom_us": 635.268,
+        "espera_lectoras_max_us": 1812.544,
+        "espera_escritoras_prom_us": 566.759,
+        "espera_escritoras_max_us": 1407.251,
+        "fallos_recurso_ocupado": 31057,
+        "fallos_escritoras_esperando": 52,
+        "fallos_cas": 0,
+        "fallos_totales": 31109
+      }
+    },
+    {
+      "caso": "C1",
+      "modo": "cond",
+      "repeticion": 4,
+      "L": 1,
+      "E": 1,
+      "K": 20,
+      "dur_lec_us": 500,
+      "dur_esc_us": 500,
+      "comando": [
+        "cond",
+        "escritores",
+        "1",
+        "1",
+        "20",
+        "500",
+        "500",
+        "notraza"
+      ],
+      "codigo_salida": 0,
+      "salida": "modo=cond\npolitica=escritores\noperaciones_lectura=20\noperaciones_escritura=20\noperaciones_totales=40\nHebras finalizadas: 2\nversion_final=20\ndoble_version_final=40\ninconsistencias=0\nviolaciones_exclusion=0\nmax_lectoras_simultaneas=1\ncorrecto=SI\ntiempo_pared_ms=26.876\ntiempo_cpu_ms=2.943\nespera_lectoras_prom_us=684.644\nespera_lectoras_max_us=13685.702\nespera_escritoras_prom_us=32.614\nespera_escritoras_max_us=643.491\n",
+      "errores": "",
+      "metricas": {
+        "operaciones_lectura": 20,
+        "operaciones_escritura": 20,
+        "operaciones_totales": 40,
+        "version_final": 20,
+        "doble_version_final": 40,
+        "inconsistencias": 0,
+        "violaciones_exclusion": 0,
+        "max_lectoras_simultaneas": 1,
+        "tiempo_pared_ms": 26.876,
+        "tiempo_cpu_ms": 2.943,
+        "espera_lectoras_prom_us": 684.644,
+        "espera_lectoras_max_us": 13685.702,
+        "espera_escritoras_prom_us": 32.614,
+        "espera_escritoras_max_us": 643.491
+      }
+    },
+    {
+      "caso": "C1",
+      "modo": "cond",
+      "repeticion": 5,
+      "L": 1,
+      "E": 1,
+      "K": 20,
+      "dur_lec_us": 500,
+      "dur_esc_us": 500,
+      "comando": [
+        "cond",
+        "escritores",
+        "1",
+        "1",
+        "20",
+        "500",
+        "500",
+        "notraza"
+      ],
+      "codigo_salida": 0,
+      "salida": "modo=cond\npolitica=escritores\noperaciones_lectura=20\noperaciones_escritura=20\noperaciones_totales=40\nHebras finalizadas: 2\nversion_final=20\ndoble_version_final=40\ninconsistencias=0\nviolaciones_exclusion=0\nmax_lectoras_simultaneas=1\ncorrecto=SI\ntiempo_pared_ms=27.149\ntiempo_cpu_ms=2.578\nespera_lectoras_prom_us=686.809\nespera_lectoras_max_us=13730.039\nespera_escritoras_prom_us=39.765\nespera_escritoras_max_us=787.641\n",
+      "errores": "",
+      "metricas": {
+        "operaciones_lectura": 20,
+        "operaciones_escritura": 20,
+        "operaciones_totales": 40,
+        "version_final": 20,
+        "doble_version_final": 40,
+        "inconsistencias": 0,
+        "violaciones_exclusion": 0,
+        "max_lectoras_simultaneas": 1,
+        "tiempo_pared_ms": 27.149,
+        "tiempo_cpu_ms": 2.578,
+        "espera_lectoras_prom_us": 686.809,
+        "espera_lectoras_max_us": 13730.039,
+        "espera_escritoras_prom_us": 39.765,
+        "espera_escritoras_max_us": 787.641
+      }
+    },
+    {
+      "caso": "C1",
+      "modo": "atomic",
+      "repeticion": 5,
+      "L": 1,
+      "E": 1,
+      "K": 20,
+      "dur_lec_us": 500,
+      "dur_esc_us": 500,
+      "comando": [
+        "atomic",
+        "escritores",
+        "1",
+        "1",
+        "20",
+        "500",
+        "500",
+        "notraza"
+      ],
+      "codigo_salida": 0,
+      "salida": "modo=atomic\npolitica=escritores\noperaciones_lectura=20\noperaciones_escritura=20\noperaciones_totales=40\nHebras finalizadas: 2\nversion_final=20\ndoble_version_final=40\ninconsistencias=0\nviolaciones_exclusion=0\nmax_lectoras_simultaneas=1\ncorrecto=SI\ntiempo_pared_ms=27.283\ntiempo_cpu_ms=26.743\nespera_lectoras_prom_us=678.510\nespera_lectoras_max_us=1292.169\nespera_escritoras_prom_us=551.164\nespera_escritoras_max_us=795.834\nfallos_recurso_ocupado=39332\nfallos_escritoras_esperando=240\nfallos_cas=1\n",
+      "errores": "",
+      "metricas": {
+        "operaciones_lectura": 20,
+        "operaciones_escritura": 20,
+        "operaciones_totales": 40,
+        "version_final": 20,
+        "doble_version_final": 40,
+        "inconsistencias": 0,
+        "violaciones_exclusion": 0,
+        "max_lectoras_simultaneas": 1,
+        "tiempo_pared_ms": 27.283,
+        "tiempo_cpu_ms": 26.743,
+        "espera_lectoras_prom_us": 678.51,
+        "espera_lectoras_max_us": 1292.169,
+        "espera_escritoras_prom_us": 551.164,
+        "espera_escritoras_max_us": 795.834,
+        "fallos_recurso_ocupado": 39332,
+        "fallos_escritoras_esperando": 240,
+        "fallos_cas": 1,
+        "fallos_totales": 39573
+      }
+    },
+    {
+      "caso": "C2",
+      "modo": "cond",
+      "repeticion": 1,
+      "L": 6,
+      "E": 2,
+      "K": 100,
+      "dur_lec_us": 200,
+      "dur_esc_us": 500,
+      "comando": [
+        "cond",
+        "escritores",
+        "6",
+        "2",
+        "100",
+        "200",
+        "500",
+        "notraza"
+      ],
+      "codigo_salida": 0,
+      "salida": "modo=cond\npolitica=escritores\noperaciones_lectura=600\noperaciones_escritura=200\noperaciones_totales=800\nHebras finalizadas: 8\nversion_final=200\ndoble_version_final=400\ninconsistencias=0\nviolaciones_exclusion=0\nmax_lectoras_simultaneas=6\ncorrecto=SI\ntiempo_pared_ms=238.456\ntiempo_cpu_ms=96.022\nespera_lectoras_prom_us=2005.653\nespera_lectoras_max_us=86905.602\nespera_escritoras_prom_us=550.413\nespera_escritoras_max_us=66971.994\n",
+      "errores": "",
+      "metricas": {
+        "operaciones_lectura": 600,
+        "operaciones_escritura": 200,
+        "operaciones_totales": 800,
+        "version_final": 200,
+        "doble_version_final": 400,
+        "inconsistencias": 0,
+        "violaciones_exclusion": 0,
+        "max_lectoras_simultaneas": 6,
+        "tiempo_pared_ms": 238.456,
+        "tiempo_cpu_ms": 96.022,
+        "espera_lectoras_prom_us": 2005.653,
+        "espera_lectoras_max_us": 86905.602,
+        "espera_escritoras_prom_us": 550.413,
+        "espera_escritoras_max_us": 66971.994
+      }
+    },
+    {
+      "caso": "C2",
+      "modo": "atomic",
+      "repeticion": 1,
+      "L": 6,
+      "E": 2,
+      "K": 100,
+      "dur_lec_us": 200,
+      "dur_esc_us": 500,
+      "comando": [
+        "atomic",
+        "escritores",
+        "6",
+        "2",
+        "100",
+        "200",
+        "500",
+        "notraza"
+      ],
+      "codigo_salida": 0,
+      "salida": "modo=atomic\npolitica=escritores\noperaciones_lectura=600\noperaciones_escritura=200\noperaciones_totales=800\nHebras finalizadas: 8\nversion_final=200\ndoble_version_final=400\ninconsistencias=0\nviolaciones_exclusion=0\nmax_lectoras_simultaneas=6\ncorrecto=SI\ntiempo_pared_ms=246.642\ntiempo_cpu_ms=1466.623\nespera_lectoras_prom_us=2032.980\nespera_lectoras_max_us=193249.443\nespera_escritoras_prom_us=1130.590\nespera_escritoras_max_us=56894.645\nfallos_recurso_ocupado=1274393\nfallos_escritoras_esperando=141869\nfallos_cas=101\n",
+      "errores": "",
+      "metricas": {
+        "operaciones_lectura": 600,
+        "operaciones_escritura": 200,
+        "operaciones_totales": 800,
+        "version_final": 200,
+        "doble_version_final": 400,
+        "inconsistencias": 0,
+        "violaciones_exclusion": 0,
+        "max_lectoras_simultaneas": 6,
+        "tiempo_pared_ms": 246.642,
+        "tiempo_cpu_ms": 1466.623,
+        "espera_lectoras_prom_us": 2032.98,
+        "espera_lectoras_max_us": 193249.443,
+        "espera_escritoras_prom_us": 1130.59,
+        "espera_escritoras_max_us": 56894.645,
+        "fallos_recurso_ocupado": 1274393,
+        "fallos_escritoras_esperando": 141869,
+        "fallos_cas": 101,
+        "fallos_totales": 1416363
+      }
+    },
+    {
+      "caso": "C2",
+      "modo": "atomic",
+      "repeticion": 2,
+      "L": 6,
+      "E": 2,
+      "K": 100,
+      "dur_lec_us": 200,
+      "dur_esc_us": 500,
+      "comando": [
+        "atomic",
+        "escritores",
+        "6",
+        "2",
+        "100",
+        "200",
+        "500",
+        "notraza"
+      ],
+      "codigo_salida": 0,
+      "salida": "modo=atomic\npolitica=escritores\noperaciones_lectura=600\noperaciones_escritura=200\noperaciones_totales=800\nHebras finalizadas: 8\nversion_final=200\ndoble_version_final=400\ninconsistencias=0\nviolaciones_exclusion=0\nmax_lectoras_simultaneas=6\ncorrecto=SI\ntiempo_pared_ms=222.814\ntiempo_cpu_ms=1304.376\nespera_lectoras_prom_us=1843.169\nespera_lectoras_max_us=160284.386\nespera_escritoras_prom_us=865.859\nespera_escritoras_max_us=18625.197\nfallos_recurso_ocupado=1270802\nfallos_escritoras_esperando=134557\nfallos_cas=134\n",
+      "errores": "",
+      "metricas": {
+        "operaciones_lectura": 600,
+        "operaciones_escritura": 200,
+        "operaciones_totales": 800,
+        "version_final": 200,
+        "doble_version_final": 400,
+        "inconsistencias": 0,
+        "violaciones_exclusion": 0,
+        "max_lectoras_simultaneas": 6,
+        "tiempo_pared_ms": 222.814,
+        "tiempo_cpu_ms": 1304.376,
+        "espera_lectoras_prom_us": 1843.169,
+        "espera_lectoras_max_us": 160284.386,
+        "espera_escritoras_prom_us": 865.859,
+        "espera_escritoras_max_us": 18625.197,
+        "fallos_recurso_ocupado": 1270802,
+        "fallos_escritoras_esperando": 134557,
+        "fallos_cas": 134,
+        "fallos_totales": 1405493
+      }
+    },
+    {
+      "caso": "C2",
+      "modo": "cond",
+      "repeticion": 2,
+      "L": 6,
+      "E": 2,
+      "K": 100,
+      "dur_lec_us": 200,
+      "dur_esc_us": 500,
+      "comando": [
+        "cond",
+        "escritores",
+        "6",
+        "2",
+        "100",
+        "200",
+        "500",
+        "notraza"
+      ],
+      "codigo_salida": 0,
+      "salida": "modo=cond\npolitica=escritores\noperaciones_lectura=600\noperaciones_escritura=200\noperaciones_totales=800\nHebras finalizadas: 8\nversion_final=200\ndoble_version_final=400\ninconsistencias=0\nviolaciones_exclusion=0\nmax_lectoras_simultaneas=6\ncorrecto=SI\ntiempo_pared_ms=263.312\ntiempo_cpu_ms=104.371\nespera_lectoras_prom_us=2224.418\nespera_lectoras_max_us=89104.877\nespera_escritoras_prom_us=623.785\nespera_escritoras_max_us=77760.372\n",
+      "errores": "",
+      "metricas": {
+        "operaciones_lectura": 600,
+        "operaciones_escritura": 200,
+        "operaciones_totales": 800,
+        "version_final": 200,
+        "doble_version_final": 400,
+        "inconsistencias": 0,
+        "violaciones_exclusion": 0,
+        "max_lectoras_simultaneas": 6,
+        "tiempo_pared_ms": 263.312,
+        "tiempo_cpu_ms": 104.371,
+        "espera_lectoras_prom_us": 2224.418,
+        "espera_lectoras_max_us": 89104.877,
+        "espera_escritoras_prom_us": 623.785,
+        "espera_escritoras_max_us": 77760.372
+      }
+    },
+    {
+      "caso": "C2",
+      "modo": "cond",
+      "repeticion": 3,
+      "L": 6,
+      "E": 2,
+      "K": 100,
+      "dur_lec_us": 200,
+      "dur_esc_us": 500,
+      "comando": [
+        "cond",
+        "escritores",
+        "6",
+        "2",
+        "100",
+        "200",
+        "500",
+        "notraza"
+      ],
+      "codigo_salida": 0,
+      "salida": "modo=cond\npolitica=escritores\noperaciones_lectura=600\noperaciones_escritura=200\noperaciones_totales=800\nHebras finalizadas: 8\nversion_final=200\ndoble_version_final=400\ninconsistencias=0\nviolaciones_exclusion=0\nmax_lectoras_simultaneas=6\ncorrecto=SI\ntiempo_pared_ms=269.787\ntiempo_cpu_ms=105.491\nespera_lectoras_prom_us=2291.855\nespera_lectoras_max_us=110576.980\nespera_escritoras_prom_us=657.909\nespera_escritoras_max_us=87742.292\n",
+      "errores": "",
+      "metricas": {
+        "operaciones_lectura": 600,
+        "operaciones_escritura": 200,
+        "operaciones_totales": 800,
+        "version_final": 200,
+        "doble_version_final": 400,
+        "inconsistencias": 0,
+        "violaciones_exclusion": 0,
+        "max_lectoras_simultaneas": 6,
+        "tiempo_pared_ms": 269.787,
+        "tiempo_cpu_ms": 105.491,
+        "espera_lectoras_prom_us": 2291.855,
+        "espera_lectoras_max_us": 110576.98,
+        "espera_escritoras_prom_us": 657.909,
+        "espera_escritoras_max_us": 87742.292
+      }
+    },
+    {
+      "caso": "C2",
+      "modo": "atomic",
+      "repeticion": 3,
+      "L": 6,
+      "E": 2,
+      "K": 100,
+      "dur_lec_us": 200,
+      "dur_esc_us": 500,
+      "comando": [
+        "atomic",
+        "escritores",
+        "6",
+        "2",
+        "100",
+        "200",
+        "500",
+        "notraza"
+      ],
+      "codigo_salida": 0,
+      "salida": "modo=atomic\npolitica=escritores\noperaciones_lectura=600\noperaciones_escritura=200\noperaciones_totales=800\nHebras finalizadas: 8\nversion_final=200\ndoble_version_final=400\ninconsistencias=0\nviolaciones_exclusion=0\nmax_lectoras_simultaneas=6\ncorrecto=SI\ntiempo_pared_ms=260.571\ntiempo_cpu_ms=1549.431\nespera_lectoras_prom_us=2121.211\nespera_lectoras_max_us=219219.768\nespera_escritoras_prom_us=1220.251\nespera_escritoras_max_us=34804.279\nfallos_recurso_ocupado=1315903\nfallos_escritoras_esperando=129798\nfallos_cas=42\n",
+      "errores": "",
+      "metricas": {
+        "operaciones_lectura": 600,
+        "operaciones_escritura": 200,
+        "operaciones_totales": 800,
+        "version_final": 200,
+        "doble_version_final": 400,
+        "inconsistencias": 0,
+        "violaciones_exclusion": 0,
+        "max_lectoras_simultaneas": 6,
+        "tiempo_pared_ms": 260.571,
+        "tiempo_cpu_ms": 1549.431,
+        "espera_lectoras_prom_us": 2121.211,
+        "espera_lectoras_max_us": 219219.768,
+        "espera_escritoras_prom_us": 1220.251,
+        "espera_escritoras_max_us": 34804.279,
+        "fallos_recurso_ocupado": 1315903,
+        "fallos_escritoras_esperando": 129798,
+        "fallos_cas": 42,
+        "fallos_totales": 1445743
+      }
+    },
+    {
+      "caso": "C2",
+      "modo": "atomic",
+      "repeticion": 4,
+      "L": 6,
+      "E": 2,
+      "K": 100,
+      "dur_lec_us": 200,
+      "dur_esc_us": 500,
+      "comando": [
+        "atomic",
+        "escritores",
+        "6",
+        "2",
+        "100",
+        "200",
+        "500",
+        "notraza"
+      ],
+      "codigo_salida": 0,
+      "salida": "modo=atomic\npolitica=escritores\noperaciones_lectura=600\noperaciones_escritura=200\noperaciones_totales=800\nHebras finalizadas: 8\nversion_final=200\ndoble_version_final=400\ninconsistencias=0\nviolaciones_exclusion=0\nmax_lectoras_simultaneas=6\ncorrecto=SI\ntiempo_pared_ms=190.412\ntiempo_cpu_ms=1116.019\nespera_lectoras_prom_us=1574.887\nespera_lectoras_max_us=153127.372\nespera_escritoras_prom_us=786.458\nespera_escritoras_max_us=9828.966\nfallos_recurso_ocupado=1254735\nfallos_escritoras_esperando=31881\nfallos_cas=49\n",
+      "errores": "",
+      "metricas": {
+        "operaciones_lectura": 600,
+        "operaciones_escritura": 200,
+        "operaciones_totales": 800,
+        "version_final": 200,
+        "doble_version_final": 400,
+        "inconsistencias": 0,
+        "violaciones_exclusion": 0,
+        "max_lectoras_simultaneas": 6,
+        "tiempo_pared_ms": 190.412,
+        "tiempo_cpu_ms": 1116.019,
+        "espera_lectoras_prom_us": 1574.887,
+        "espera_lectoras_max_us": 153127.372,
+        "espera_escritoras_prom_us": 786.458,
+        "espera_escritoras_max_us": 9828.966,
+        "fallos_recurso_ocupado": 1254735,
+        "fallos_escritoras_esperando": 31881,
+        "fallos_cas": 49,
+        "fallos_totales": 1286665
+      }
+    },
+    {
+      "caso": "C2",
+      "modo": "cond",
+      "repeticion": 4,
+      "L": 6,
+      "E": 2,
+      "K": 100,
+      "dur_lec_us": 200,
+      "dur_esc_us": 500,
+      "comando": [
+        "cond",
+        "escritores",
+        "6",
+        "2",
+        "100",
+        "200",
+        "500",
+        "notraza"
+      ],
+      "codigo_salida": 0,
+      "salida": "modo=cond\npolitica=escritores\noperaciones_lectura=600\noperaciones_escritura=200\noperaciones_totales=800\nHebras finalizadas: 8\nversion_final=200\ndoble_version_final=400\ninconsistencias=0\nviolaciones_exclusion=0\nmax_lectoras_simultaneas=6\ncorrecto=SI\ntiempo_pared_ms=274.849\ntiempo_cpu_ms=104.685\nespera_lectoras_prom_us=2301.294\nespera_lectoras_max_us=102443.834\nespera_escritoras_prom_us=697.514\nespera_escritoras_max_us=88150.750\n",
+      "errores": "",
+      "metricas": {
+        "operaciones_lectura": 600,
+        "operaciones_escritura": 200,
+        "operaciones_totales": 800,
+        "version_final": 200,
+        "doble_version_final": 400,
+        "inconsistencias": 0,
+        "violaciones_exclusion": 0,
+        "max_lectoras_simultaneas": 6,
+        "tiempo_pared_ms": 274.849,
+        "tiempo_cpu_ms": 104.685,
+        "espera_lectoras_prom_us": 2301.294,
+        "espera_lectoras_max_us": 102443.834,
+        "espera_escritoras_prom_us": 697.514,
+        "espera_escritoras_max_us": 88150.75
+      }
+    },
+    {
+      "caso": "C2",
+      "modo": "cond",
+      "repeticion": 5,
+      "L": 6,
+      "E": 2,
+      "K": 100,
+      "dur_lec_us": 200,
+      "dur_esc_us": 500,
+      "comando": [
+        "cond",
+        "escritores",
+        "6",
+        "2",
+        "100",
+        "200",
+        "500",
+        "notraza"
+      ],
+      "codigo_salida": 0,
+      "salida": "modo=cond\npolitica=escritores\noperaciones_lectura=600\noperaciones_escritura=200\noperaciones_totales=800\nHebras finalizadas: 8\nversion_final=200\ndoble_version_final=400\ninconsistencias=0\nviolaciones_exclusion=0\nmax_lectoras_simultaneas=6\ncorrecto=SI\ntiempo_pared_ms=252.789\ntiempo_cpu_ms=86.530\nespera_lectoras_prom_us=2143.235\nespera_lectoras_max_us=123199.000\nespera_escritoras_prom_us=575.949\nespera_escritoras_max_us=89095.554\n",
+      "errores": "",
+      "metricas": {
+        "operaciones_lectura": 600,
+        "operaciones_escritura": 200,
+        "operaciones_totales": 800,
+        "version_final": 200,
+        "doble_version_final": 400,
+        "inconsistencias": 0,
+        "violaciones_exclusion": 0,
+        "max_lectoras_simultaneas": 6,
+        "tiempo_pared_ms": 252.789,
+        "tiempo_cpu_ms": 86.53,
+        "espera_lectoras_prom_us": 2143.235,
+        "espera_lectoras_max_us": 123199.0,
+        "espera_escritoras_prom_us": 575.949,
+        "espera_escritoras_max_us": 89095.554
+      }
+    },
+    {
+      "caso": "C2",
+      "modo": "atomic",
+      "repeticion": 5,
+      "L": 6,
+      "E": 2,
+      "K": 100,
+      "dur_lec_us": 200,
+      "dur_esc_us": 500,
+      "comando": [
+        "atomic",
+        "escritores",
+        "6",
+        "2",
+        "100",
+        "200",
+        "500",
+        "notraza"
+      ],
+      "codigo_salida": 0,
+      "salida": "modo=atomic\npolitica=escritores\noperaciones_lectura=600\noperaciones_escritura=200\noperaciones_totales=800\nHebras finalizadas: 8\nversion_final=200\ndoble_version_final=400\ninconsistencias=0\nviolaciones_exclusion=0\nmax_lectoras_simultaneas=6\ncorrecto=SI\ntiempo_pared_ms=261.816\ntiempo_cpu_ms=1535.609\nespera_lectoras_prom_us=2056.625\nespera_lectoras_max_us=215614.457\nespera_escritoras_prom_us=1304.693\nespera_escritoras_max_us=60498.939\nfallos_recurso_ocupado=1352886\nfallos_escritoras_esperando=128804\nfallos_cas=70\n",
+      "errores": "",
+      "metricas": {
+        "operaciones_lectura": 600,
+        "operaciones_escritura": 200,
+        "operaciones_totales": 800,
+        "version_final": 200,
+        "doble_version_final": 400,
+        "inconsistencias": 0,
+        "violaciones_exclusion": 0,
+        "max_lectoras_simultaneas": 6,
+        "tiempo_pared_ms": 261.816,
+        "tiempo_cpu_ms": 1535.609,
+        "espera_lectoras_prom_us": 2056.625,
+        "espera_lectoras_max_us": 215614.457,
+        "espera_escritoras_prom_us": 1304.693,
+        "espera_escritoras_max_us": 60498.939,
+        "fallos_recurso_ocupado": 1352886,
+        "fallos_escritoras_esperando": 128804,
+        "fallos_cas": 70,
+        "fallos_totales": 1481760
+      }
+    },
+    {
+      "caso": "C3",
+      "modo": "cond",
+      "repeticion": 1,
+      "L": 2,
+      "E": 6,
+      "K": 100,
+      "dur_lec_us": 500,
+      "dur_esc_us": 200,
+      "comando": [
+        "cond",
+        "escritores",
+        "2",
+        "6",
+        "100",
+        "500",
+        "200",
+        "notraza"
+      ],
+      "codigo_salida": 0,
+      "salida": "modo=cond\npolitica=escritores\noperaciones_lectura=200\noperaciones_escritura=600\noperaciones_totales=800\nHebras finalizadas: 8\nversion_final=600\ndoble_version_final=1200\ninconsistencias=0\nviolaciones_exclusion=0\nmax_lectoras_simultaneas=2\ncorrecto=SI\ntiempo_pared_ms=411.087\ntiempo_cpu_ms=252.219\nespera_lectoras_prom_us=3363.399\nespera_lectoras_max_us=336915.965\nespera_escritoras_prom_us=2617.028\nespera_escritoras_max_us=29584.125\n",
+      "errores": "",
+      "metricas": {
+        "operaciones_lectura": 200,
+        "operaciones_escritura": 600,
+        "operaciones_totales": 800,
+        "version_final": 600,
+        "doble_version_final": 1200,
+        "inconsistencias": 0,
+        "violaciones_exclusion": 0,
+        "max_lectoras_simultaneas": 2,
+        "tiempo_pared_ms": 411.087,
+        "tiempo_cpu_ms": 252.219,
+        "espera_lectoras_prom_us": 3363.399,
+        "espera_lectoras_max_us": 336915.965,
+        "espera_escritoras_prom_us": 2617.028,
+        "espera_escritoras_max_us": 29584.125
+      }
+    },
+    {
+      "caso": "C3",
+      "modo": "atomic",
+      "repeticion": 1,
+      "L": 2,
+      "E": 6,
+      "K": 100,
+      "dur_lec_us": 500,
+      "dur_esc_us": 200,
+      "comando": [
+        "atomic",
+        "escritores",
+        "2",
+        "6",
+        "100",
+        "500",
+        "200",
+        "notraza"
+      ],
+      "codigo_salida": 0,
+      "salida": "modo=atomic\npolitica=escritores\noperaciones_lectura=200\noperaciones_escritura=600\noperaciones_totales=800\nHebras finalizadas: 8\nversion_final=600\ndoble_version_final=1200\ninconsistencias=0\nviolaciones_exclusion=0\nmax_lectoras_simultaneas=2\ncorrecto=SI\ntiempo_pared_ms=400.449\ntiempo_cpu_ms=2300.551\nespera_lectoras_prom_us=3153.097\nespera_lectoras_max_us=316732.145\nespera_escritoras_prom_us=2706.180\nespera_escritoras_max_us=40060.331\nfallos_recurso_ocupado=2434033\nfallos_escritoras_esperando=4039\nfallos_cas=318\n",
+      "errores": "",
+      "metricas": {
+        "operaciones_lectura": 200,
+        "operaciones_escritura": 600,
+        "operaciones_totales": 800,
+        "version_final": 600,
+        "doble_version_final": 1200,
+        "inconsistencias": 0,
+        "violaciones_exclusion": 0,
+        "max_lectoras_simultaneas": 2,
+        "tiempo_pared_ms": 400.449,
+        "tiempo_cpu_ms": 2300.551,
+        "espera_lectoras_prom_us": 3153.097,
+        "espera_lectoras_max_us": 316732.145,
+        "espera_escritoras_prom_us": 2706.18,
+        "espera_escritoras_max_us": 40060.331,
+        "fallos_recurso_ocupado": 2434033,
+        "fallos_escritoras_esperando": 4039,
+        "fallos_cas": 318,
+        "fallos_totales": 2438390
+      }
+    },
+    {
+      "caso": "C3",
+      "modo": "atomic",
+      "repeticion": 2,
+      "L": 2,
+      "E": 6,
+      "K": 100,
+      "dur_lec_us": 500,
+      "dur_esc_us": 200,
+      "comando": [
+        "atomic",
+        "escritores",
+        "2",
+        "6",
+        "100",
+        "500",
+        "200",
+        "notraza"
+      ],
+      "codigo_salida": 0,
+      "salida": "modo=atomic\npolitica=escritores\noperaciones_lectura=200\noperaciones_escritura=600\noperaciones_totales=800\nHebras finalizadas: 8\nversion_final=600\ndoble_version_final=1200\ninconsistencias=0\nviolaciones_exclusion=0\nmax_lectoras_simultaneas=2\ncorrecto=SI\ntiempo_pared_ms=344.529\ntiempo_cpu_ms=1903.345\nespera_lectoras_prom_us=2759.241\nespera_lectoras_max_us=280673.606\nespera_escritoras_prom_us=2203.199\nespera_escritoras_max_us=44357.998\nfallos_recurso_ocupado=2043800\nfallos_escritoras_esperando=12510\nfallos_cas=300\n",
+      "errores": "",
+      "metricas": {
+        "operaciones_lectura": 200,
+        "operaciones_escritura": 600,
+        "operaciones_totales": 800,
+        "version_final": 600,
+        "doble_version_final": 1200,
+        "inconsistencias": 0,
+        "violaciones_exclusion": 0,
+        "max_lectoras_simultaneas": 2,
+        "tiempo_pared_ms": 344.529,
+        "tiempo_cpu_ms": 1903.345,
+        "espera_lectoras_prom_us": 2759.241,
+        "espera_lectoras_max_us": 280673.606,
+        "espera_escritoras_prom_us": 2203.199,
+        "espera_escritoras_max_us": 44357.998,
+        "fallos_recurso_ocupado": 2043800,
+        "fallos_escritoras_esperando": 12510,
+        "fallos_cas": 300,
+        "fallos_totales": 2056610
+      }
+    },
+    {
+      "caso": "C3",
+      "modo": "cond",
+      "repeticion": 2,
+      "L": 2,
+      "E": 6,
+      "K": 100,
+      "dur_lec_us": 500,
+      "dur_esc_us": 200,
+      "comando": [
+        "cond",
+        "escritores",
+        "2",
+        "6",
+        "100",
+        "500",
+        "200",
+        "notraza"
+      ],
+      "codigo_salida": 0,
+      "salida": "modo=cond\npolitica=escritores\noperaciones_lectura=200\noperaciones_escritura=600\noperaciones_totales=800\nHebras finalizadas: 8\nversion_final=600\ndoble_version_final=1200\ninconsistencias=0\nviolaciones_exclusion=0\nmax_lectoras_simultaneas=2\ncorrecto=SI\ntiempo_pared_ms=391.116\ntiempo_cpu_ms=263.608\nespera_lectoras_prom_us=3234.615\nespera_lectoras_max_us=323717.879\nespera_escritoras_prom_us=2658.024\nespera_escritoras_max_us=18487.429\n",
+      "errores": "",
+      "metricas": {
+        "operaciones_lectura": 200,
+        "operaciones_escritura": 600,
+        "operaciones_totales": 800,
+        "version_final": 600,
+        "doble_version_final": 1200,
+        "inconsistencias": 0,
+        "violaciones_exclusion": 0,
+        "max_lectoras_simultaneas": 2,
+        "tiempo_pared_ms": 391.116,
+        "tiempo_cpu_ms": 263.608,
+        "espera_lectoras_prom_us": 3234.615,
+        "espera_lectoras_max_us": 323717.879,
+        "espera_escritoras_prom_us": 2658.024,
+        "espera_escritoras_max_us": 18487.429
+      }
+    },
+    {
+      "caso": "C3",
+      "modo": "cond",
+      "repeticion": 3,
+      "L": 2,
+      "E": 6,
+      "K": 100,
+      "dur_lec_us": 500,
+      "dur_esc_us": 200,
+      "comando": [
+        "cond",
+        "escritores",
+        "2",
+        "6",
+        "100",
+        "500",
+        "200",
+        "notraza"
+      ],
+      "codigo_salida": 0,
+      "salida": "modo=cond\npolitica=escritores\noperaciones_lectura=200\noperaciones_escritura=600\noperaciones_totales=800\nHebras finalizadas: 8\nversion_final=600\ndoble_version_final=1200\ninconsistencias=0\nviolaciones_exclusion=0\nmax_lectoras_simultaneas=2\ncorrecto=SI\ntiempo_pared_ms=371.565\ntiempo_cpu_ms=252.110\nespera_lectoras_prom_us=3039.402\nespera_lectoras_max_us=304023.085\nespera_escritoras_prom_us=2509.886\nespera_escritoras_max_us=15314.323\n",
+      "errores": "",
+      "metricas": {
+        "operaciones_lectura": 200,
+        "operaciones_escritura": 600,
+        "operaciones_totales": 800,
+        "version_final": 600,
+        "doble_version_final": 1200,
+        "inconsistencias": 0,
+        "violaciones_exclusion": 0,
+        "max_lectoras_simultaneas": 2,
+        "tiempo_pared_ms": 371.565,
+        "tiempo_cpu_ms": 252.11,
+        "espera_lectoras_prom_us": 3039.402,
+        "espera_lectoras_max_us": 304023.085,
+        "espera_escritoras_prom_us": 2509.886,
+        "espera_escritoras_max_us": 15314.323
+      }
+    },
+    {
+      "caso": "C3",
+      "modo": "atomic",
+      "repeticion": 3,
+      "L": 2,
+      "E": 6,
+      "K": 100,
+      "dur_lec_us": 500,
+      "dur_esc_us": 200,
+      "comando": [
+        "atomic",
+        "escritores",
+        "2",
+        "6",
+        "100",
+        "500",
+        "200",
+        "notraza"
+      ],
+      "codigo_salida": 0,
+      "salida": "modo=atomic\npolitica=escritores\noperaciones_lectura=200\noperaciones_escritura=600\noperaciones_totales=800\nHebras finalizadas: 8\nversion_final=600\ndoble_version_final=1200\ninconsistencias=0\nviolaciones_exclusion=0\nmax_lectoras_simultaneas=2\ncorrecto=SI\ntiempo_pared_ms=316.255\ntiempo_cpu_ms=1721.633\nespera_lectoras_prom_us=2453.429\nespera_lectoras_max_us=247298.191\nespera_escritoras_prom_us=2017.406\nespera_escritoras_max_us=21589.675\nfallos_recurso_ocupado=2069101\nfallos_escritoras_esperando=5501\nfallos_cas=350\n",
+      "errores": "",
+      "metricas": {
+        "operaciones_lectura": 200,
+        "operaciones_escritura": 600,
+        "operaciones_totales": 800,
+        "version_final": 600,
+        "doble_version_final": 1200,
+        "inconsistencias": 0,
+        "violaciones_exclusion": 0,
+        "max_lectoras_simultaneas": 2,
+        "tiempo_pared_ms": 316.255,
+        "tiempo_cpu_ms": 1721.633,
+        "espera_lectoras_prom_us": 2453.429,
+        "espera_lectoras_max_us": 247298.191,
+        "espera_escritoras_prom_us": 2017.406,
+        "espera_escritoras_max_us": 21589.675,
+        "fallos_recurso_ocupado": 2069101,
+        "fallos_escritoras_esperando": 5501,
+        "fallos_cas": 350,
+        "fallos_totales": 2074952
+      }
+    },
+    {
+      "caso": "C3",
+      "modo": "atomic",
+      "repeticion": 4,
+      "L": 2,
+      "E": 6,
+      "K": 100,
+      "dur_lec_us": 500,
+      "dur_esc_us": 200,
+      "comando": [
+        "atomic",
+        "escritores",
+        "2",
+        "6",
+        "100",
+        "500",
+        "200",
+        "notraza"
+      ],
+      "codigo_salida": 0,
+      "salida": "modo=atomic\npolitica=escritores\noperaciones_lectura=200\noperaciones_escritura=600\noperaciones_totales=800\nHebras finalizadas: 8\nversion_final=600\ndoble_version_final=1200\ninconsistencias=0\nviolaciones_exclusion=0\nmax_lectoras_simultaneas=2\ncorrecto=SI\ntiempo_pared_ms=415.947\ntiempo_cpu_ms=2392.225\nespera_lectoras_prom_us=3325.204\nespera_lectoras_max_us=333836.669\nespera_escritoras_prom_us=2805.762\nespera_escritoras_max_us=44785.039\nfallos_recurso_ocupado=2231273\nfallos_escritoras_esperando=3478\nfallos_cas=232\n",
+      "errores": "",
+      "metricas": {
+        "operaciones_lectura": 200,
+        "operaciones_escritura": 600,
+        "operaciones_totales": 800,
+        "version_final": 600,
+        "doble_version_final": 1200,
+        "inconsistencias": 0,
+        "violaciones_exclusion": 0,
+        "max_lectoras_simultaneas": 2,
+        "tiempo_pared_ms": 415.947,
+        "tiempo_cpu_ms": 2392.225,
+        "espera_lectoras_prom_us": 3325.204,
+        "espera_lectoras_max_us": 333836.669,
+        "espera_escritoras_prom_us": 2805.762,
+        "espera_escritoras_max_us": 44785.039,
+        "fallos_recurso_ocupado": 2231273,
+        "fallos_escritoras_esperando": 3478,
+        "fallos_cas": 232,
+        "fallos_totales": 2234983
+      }
+    },
+    {
+      "caso": "C3",
+      "modo": "cond",
+      "repeticion": 4,
+      "L": 2,
+      "E": 6,
+      "K": 100,
+      "dur_lec_us": 500,
+      "dur_esc_us": 200,
+      "comando": [
+        "cond",
+        "escritores",
+        "2",
+        "6",
+        "100",
+        "500",
+        "200",
+        "notraza"
+      ],
+      "codigo_salida": 0,
+      "salida": "modo=cond\npolitica=escritores\noperaciones_lectura=200\noperaciones_escritura=600\noperaciones_totales=800\nHebras finalizadas: 8\nversion_final=600\ndoble_version_final=1200\ninconsistencias=0\nviolaciones_exclusion=0\nmax_lectoras_simultaneas=2\ncorrecto=SI\ntiempo_pared_ms=367.095\ntiempo_cpu_ms=240.299\nespera_lectoras_prom_us=2984.228\nespera_lectoras_max_us=298834.673\nespera_escritoras_prom_us=2400.278\nespera_escritoras_max_us=14014.888\n",
+      "errores": "",
+      "metricas": {
+        "operaciones_lectura": 200,
+        "operaciones_escritura": 600,
+        "operaciones_totales": 800,
+        "version_final": 600,
+        "doble_version_final": 1200,
+        "inconsistencias": 0,
+        "violaciones_exclusion": 0,
+        "max_lectoras_simultaneas": 2,
+        "tiempo_pared_ms": 367.095,
+        "tiempo_cpu_ms": 240.299,
+        "espera_lectoras_prom_us": 2984.228,
+        "espera_lectoras_max_us": 298834.673,
+        "espera_escritoras_prom_us": 2400.278,
+        "espera_escritoras_max_us": 14014.888
+      }
+    },
+    {
+      "caso": "C3",
+      "modo": "cond",
+      "repeticion": 5,
+      "L": 2,
+      "E": 6,
+      "K": 100,
+      "dur_lec_us": 500,
+      "dur_esc_us": 200,
+      "comando": [
+        "cond",
+        "escritores",
+        "2",
+        "6",
+        "100",
+        "500",
+        "200",
+        "notraza"
+      ],
+      "codigo_salida": 0,
+      "salida": "modo=cond\npolitica=escritores\noperaciones_lectura=200\noperaciones_escritura=600\noperaciones_totales=800\nHebras finalizadas: 8\nversion_final=600\ndoble_version_final=1200\ninconsistencias=0\nviolaciones_exclusion=0\nmax_lectoras_simultaneas=2\ncorrecto=SI\ntiempo_pared_ms=417.057\ntiempo_cpu_ms=266.139\nespera_lectoras_prom_us=3443.107\nespera_lectoras_max_us=344393.545\nespera_escritoras_prom_us=2745.100\nespera_escritoras_max_us=23205.696\n",
+      "errores": "",
+      "metricas": {
+        "operaciones_lectura": 200,
+        "operaciones_escritura": 600,
+        "operaciones_totales": 800,
+        "version_final": 600,
+        "doble_version_final": 1200,
+        "inconsistencias": 0,
+        "violaciones_exclusion": 0,
+        "max_lectoras_simultaneas": 2,
+        "tiempo_pared_ms": 417.057,
+        "tiempo_cpu_ms": 266.139,
+        "espera_lectoras_prom_us": 3443.107,
+        "espera_lectoras_max_us": 344393.545,
+        "espera_escritoras_prom_us": 2745.1,
+        "espera_escritoras_max_us": 23205.696
+      }
+    },
+    {
+      "caso": "C3",
+      "modo": "atomic",
+      "repeticion": 5,
+      "L": 2,
+      "E": 6,
+      "K": 100,
+      "dur_lec_us": 500,
+      "dur_esc_us": 200,
+      "comando": [
+        "atomic",
+        "escritores",
+        "2",
+        "6",
+        "100",
+        "500",
+        "200",
+        "notraza"
+      ],
+      "codigo_salida": 0,
+      "salida": "modo=atomic\npolitica=escritores\noperaciones_lectura=200\noperaciones_escritura=600\noperaciones_totales=800\nHebras finalizadas: 8\nversion_final=600\ndoble_version_final=1200\ninconsistencias=0\nviolaciones_exclusion=0\nmax_lectoras_simultaneas=2\ncorrecto=SI\ntiempo_pared_ms=336.058\ntiempo_cpu_ms=1865.013\nespera_lectoras_prom_us=2646.945\nespera_lectoras_max_us=269645.853\nespera_escritoras_prom_us=2175.436\nespera_escritoras_max_us=26928.919\nfallos_recurso_ocupado=2011719\nfallos_escritoras_esperando=21609\nfallos_cas=242\n",
+      "errores": "",
+      "metricas": {
+        "operaciones_lectura": 200,
+        "operaciones_escritura": 600,
+        "operaciones_totales": 800,
+        "version_final": 600,
+        "doble_version_final": 1200,
+        "inconsistencias": 0,
+        "violaciones_exclusion": 0,
+        "max_lectoras_simultaneas": 2,
+        "tiempo_pared_ms": 336.058,
+        "tiempo_cpu_ms": 1865.013,
+        "espera_lectoras_prom_us": 2646.945,
+        "espera_lectoras_max_us": 269645.853,
+        "espera_escritoras_prom_us": 2175.436,
+        "espera_escritoras_max_us": 26928.919,
+        "fallos_recurso_ocupado": 2011719,
+        "fallos_escritoras_esperando": 21609,
+        "fallos_cas": 242,
+        "fallos_totales": 2033570
+      }
+    },
+    {
+      "caso": "C4",
+      "modo": "cond",
+      "repeticion": 1,
+      "L": 8,
+      "E": 8,
+      "K": 10000,
+      "dur_lec_us": 0,
+      "dur_esc_us": 0,
+      "comando": [
+        "cond",
+        "escritores",
+        "8",
+        "8",
+        "10000",
+        "0",
+        "0",
+        "notraza"
+      ],
+      "codigo_salida": 0,
+      "salida": "modo=cond\npolitica=escritores\noperaciones_lectura=80000\noperaciones_escritura=80000\noperaciones_totales=160000\nHebras finalizadas: 16\nversion_final=80000\ndoble_version_final=160000\ninconsistencias=0\nviolaciones_exclusion=0\nmax_lectoras_simultaneas=4\ncorrecto=SI\ntiempo_pared_ms=1053.263\ntiempo_cpu_ms=2171.635\nespera_lectoras_prom_us=101.694\nespera_lectoras_max_us=945343.726\nespera_escritoras_prom_us=79.960\nespera_escritoras_max_us=8344.323\n",
+      "errores": "",
+      "metricas": {
+        "operaciones_lectura": 80000,
+        "operaciones_escritura": 80000,
+        "operaciones_totales": 160000,
+        "version_final": 80000,
+        "doble_version_final": 160000,
+        "inconsistencias": 0,
+        "violaciones_exclusion": 0,
+        "max_lectoras_simultaneas": 4,
+        "tiempo_pared_ms": 1053.263,
+        "tiempo_cpu_ms": 2171.635,
+        "espera_lectoras_prom_us": 101.694,
+        "espera_lectoras_max_us": 945343.726,
+        "espera_escritoras_prom_us": 79.96,
+        "espera_escritoras_max_us": 8344.323
+      }
+    },
+    {
+      "caso": "C4",
+      "modo": "atomic",
+      "repeticion": 1,
+      "L": 8,
+      "E": 8,
+      "K": 10000,
+      "dur_lec_us": 0,
+      "dur_esc_us": 0,
+      "comando": [
+        "atomic",
+        "escritores",
+        "8",
+        "8",
+        "10000",
+        "0",
+        "0",
+        "notraza"
+      ],
+      "codigo_salida": 0,
+      "salida": "modo=atomic\npolitica=escritores\noperaciones_lectura=80000\noperaciones_escritura=80000\noperaciones_totales=160000\nHebras finalizadas: 16\nversion_final=80000\ndoble_version_final=160000\ninconsistencias=0\nviolaciones_exclusion=0\nmax_lectoras_simultaneas=5\ncorrecto=SI\ntiempo_pared_ms=84.715\ntiempo_cpu_ms=1015.172\nespera_lectoras_prom_us=7.364\nespera_lectoras_max_us=56602.984\nespera_escritoras_prom_us=2.987\nespera_escritoras_max_us=25119.355\nfallos_recurso_ocupado=267118\nfallos_escritoras_esperando=120043\nfallos_cas=46127\n",
+      "errores": "",
+      "metricas": {
+        "operaciones_lectura": 80000,
+        "operaciones_escritura": 80000,
+        "operaciones_totales": 160000,
+        "version_final": 80000,
+        "doble_version_final": 160000,
+        "inconsistencias": 0,
+        "violaciones_exclusion": 0,
+        "max_lectoras_simultaneas": 5,
+        "tiempo_pared_ms": 84.715,
+        "tiempo_cpu_ms": 1015.172,
+        "espera_lectoras_prom_us": 7.364,
+        "espera_lectoras_max_us": 56602.984,
+        "espera_escritoras_prom_us": 2.987,
+        "espera_escritoras_max_us": 25119.355,
+        "fallos_recurso_ocupado": 267118,
+        "fallos_escritoras_esperando": 120043,
+        "fallos_cas": 46127,
+        "fallos_totales": 433288
+      }
+    },
+    {
+      "caso": "C4",
+      "modo": "atomic",
+      "repeticion": 2,
+      "L": 8,
+      "E": 8,
+      "K": 10000,
+      "dur_lec_us": 0,
+      "dur_esc_us": 0,
+      "comando": [
+        "atomic",
+        "escritores",
+        "8",
+        "8",
+        "10000",
+        "0",
+        "0",
+        "notraza"
+      ],
+      "codigo_salida": 0,
+      "salida": "modo=atomic\npolitica=escritores\noperaciones_lectura=80000\noperaciones_escritura=80000\noperaciones_totales=160000\nHebras finalizadas: 16\nversion_final=80000\ndoble_version_final=160000\ninconsistencias=0\nviolaciones_exclusion=0\nmax_lectoras_simultaneas=5\ncorrecto=SI\ntiempo_pared_ms=78.264\ntiempo_cpu_ms=855.279\nespera_lectoras_prom_us=6.702\nespera_lectoras_max_us=49955.455\nespera_escritoras_prom_us=2.686\nespera_escritoras_max_us=23049.147\nfallos_recurso_ocupado=221887\nfallos_escritoras_esperando=151737\nfallos_cas=58464\n",
+      "errores": "",
+      "metricas": {
+        "operaciones_lectura": 80000,
+        "operaciones_escritura": 80000,
+        "operaciones_totales": 160000,
+        "version_final": 80000,
+        "doble_version_final": 160000,
+        "inconsistencias": 0,
+        "violaciones_exclusion": 0,
+        "max_lectoras_simultaneas": 5,
+        "tiempo_pared_ms": 78.264,
+        "tiempo_cpu_ms": 855.279,
+        "espera_lectoras_prom_us": 6.702,
+        "espera_lectoras_max_us": 49955.455,
+        "espera_escritoras_prom_us": 2.686,
+        "espera_escritoras_max_us": 23049.147,
+        "fallos_recurso_ocupado": 221887,
+        "fallos_escritoras_esperando": 151737,
+        "fallos_cas": 58464,
+        "fallos_totales": 432088
+      }
+    },
+    {
+      "caso": "C4",
+      "modo": "cond",
+      "repeticion": 2,
+      "L": 8,
+      "E": 8,
+      "K": 10000,
+      "dur_lec_us": 0,
+      "dur_esc_us": 0,
+      "comando": [
+        "cond",
+        "escritores",
+        "8",
+        "8",
+        "10000",
+        "0",
+        "0",
+        "notraza"
+      ],
+      "codigo_salida": 0,
+      "salida": "modo=cond\npolitica=escritores\noperaciones_lectura=80000\noperaciones_escritura=80000\noperaciones_totales=160000\nHebras finalizadas: 16\nversion_final=80000\ndoble_version_final=160000\ninconsistencias=0\nviolaciones_exclusion=0\nmax_lectoras_simultaneas=4\ncorrecto=SI\ntiempo_pared_ms=1267.589\ntiempo_cpu_ms=2877.944\nespera_lectoras_prom_us=122.667\nespera_lectoras_max_us=1141009.958\nespera_escritoras_prom_us=100.970\nespera_escritoras_max_us=12014.896\n",
+      "errores": "",
+      "metricas": {
+        "operaciones_lectura": 80000,
+        "operaciones_escritura": 80000,
+        "operaciones_totales": 160000,
+        "version_final": 80000,
+        "doble_version_final": 160000,
+        "inconsistencias": 0,
+        "violaciones_exclusion": 0,
+        "max_lectoras_simultaneas": 4,
+        "tiempo_pared_ms": 1267.589,
+        "tiempo_cpu_ms": 2877.944,
+        "espera_lectoras_prom_us": 122.667,
+        "espera_lectoras_max_us": 1141009.958,
+        "espera_escritoras_prom_us": 100.97,
+        "espera_escritoras_max_us": 12014.896
+      }
+    },
+    {
+      "caso": "C4",
+      "modo": "cond",
+      "repeticion": 3,
+      "L": 8,
+      "E": 8,
+      "K": 10000,
+      "dur_lec_us": 0,
+      "dur_esc_us": 0,
+      "comando": [
+        "cond",
+        "escritores",
+        "8",
+        "8",
+        "10000",
+        "0",
+        "0",
+        "notraza"
+      ],
+      "codigo_salida": 0,
+      "salida": "modo=cond\npolitica=escritores\noperaciones_lectura=80000\noperaciones_escritura=80000\noperaciones_totales=160000\nHebras finalizadas: 16\nversion_final=80000\ndoble_version_final=160000\ninconsistencias=0\nviolaciones_exclusion=0\nmax_lectoras_simultaneas=4\ncorrecto=SI\ntiempo_pared_ms=1266.783\ntiempo_cpu_ms=2840.042\nespera_lectoras_prom_us=122.674\nespera_lectoras_max_us=1143830.051\nespera_escritoras_prom_us=100.476\nespera_escritoras_max_us=14785.913\n",
+      "errores": "",
+      "metricas": {
+        "operaciones_lectura": 80000,
+        "operaciones_escritura": 80000,
+        "operaciones_totales": 160000,
+        "version_final": 80000,
+        "doble_version_final": 160000,
+        "inconsistencias": 0,
+        "violaciones_exclusion": 0,
+        "max_lectoras_simultaneas": 4,
+        "tiempo_pared_ms": 1266.783,
+        "tiempo_cpu_ms": 2840.042,
+        "espera_lectoras_prom_us": 122.674,
+        "espera_lectoras_max_us": 1143830.051,
+        "espera_escritoras_prom_us": 100.476,
+        "espera_escritoras_max_us": 14785.913
+      }
+    },
+    {
+      "caso": "C4",
+      "modo": "atomic",
+      "repeticion": 3,
+      "L": 8,
+      "E": 8,
+      "K": 10000,
+      "dur_lec_us": 0,
+      "dur_esc_us": 0,
+      "comando": [
+        "atomic",
+        "escritores",
+        "8",
+        "8",
+        "10000",
+        "0",
+        "0",
+        "notraza"
+      ],
+      "codigo_salida": 0,
+      "salida": "modo=atomic\npolitica=escritores\noperaciones_lectura=80000\noperaciones_escritura=80000\noperaciones_totales=160000\nHebras finalizadas: 16\nversion_final=80000\ndoble_version_final=160000\ninconsistencias=0\nviolaciones_exclusion=0\nmax_lectoras_simultaneas=5\ncorrecto=SI\ntiempo_pared_ms=104.136\ntiempo_cpu_ms=1227.454\nespera_lectoras_prom_us=9.390\nespera_lectoras_max_us=75469.115\nespera_escritoras_prom_us=4.281\nespera_escritoras_max_us=17366.886\nfallos_recurso_ocupado=433628\nfallos_escritoras_esperando=169821\nfallos_cas=49489\n",
+      "errores": "",
+      "metricas": {
+        "operaciones_lectura": 80000,
+        "operaciones_escritura": 80000,
+        "operaciones_totales": 160000,
+        "version_final": 80000,
+        "doble_version_final": 160000,
+        "inconsistencias": 0,
+        "violaciones_exclusion": 0,
+        "max_lectoras_simultaneas": 5,
+        "tiempo_pared_ms": 104.136,
+        "tiempo_cpu_ms": 1227.454,
+        "espera_lectoras_prom_us": 9.39,
+        "espera_lectoras_max_us": 75469.115,
+        "espera_escritoras_prom_us": 4.281,
+        "espera_escritoras_max_us": 17366.886,
+        "fallos_recurso_ocupado": 433628,
+        "fallos_escritoras_esperando": 169821,
+        "fallos_cas": 49489,
+        "fallos_totales": 652938
+      }
+    },
+    {
+      "caso": "C4",
+      "modo": "atomic",
+      "repeticion": 4,
+      "L": 8,
+      "E": 8,
+      "K": 10000,
+      "dur_lec_us": 0,
+      "dur_esc_us": 0,
+      "comando": [
+        "atomic",
+        "escritores",
+        "8",
+        "8",
+        "10000",
+        "0",
+        "0",
+        "notraza"
+      ],
+      "codigo_salida": 0,
+      "salida": "modo=atomic\npolitica=escritores\noperaciones_lectura=80000\noperaciones_escritura=80000\noperaciones_totales=160000\nHebras finalizadas: 16\nversion_final=80000\ndoble_version_final=160000\ninconsistencias=0\nviolaciones_exclusion=0\nmax_lectoras_simultaneas=5\ncorrecto=SI\ntiempo_pared_ms=89.826\ntiempo_cpu_ms=1142.388\nespera_lectoras_prom_us=8.043\nespera_lectoras_max_us=62801.176\nespera_escritoras_prom_us=4.577\nespera_escritoras_max_us=14527.922\nfallos_recurso_ocupado=381778\nfallos_escritoras_esperando=128398\nfallos_cas=70853\n",
+      "errores": "",
+      "metricas": {
+        "operaciones_lectura": 80000,
+        "operaciones_escritura": 80000,
+        "operaciones_totales": 160000,
+        "version_final": 80000,
+        "doble_version_final": 160000,
+        "inconsistencias": 0,
+        "violaciones_exclusion": 0,
+        "max_lectoras_simultaneas": 5,
+        "tiempo_pared_ms": 89.826,
+        "tiempo_cpu_ms": 1142.388,
+        "espera_lectoras_prom_us": 8.043,
+        "espera_lectoras_max_us": 62801.176,
+        "espera_escritoras_prom_us": 4.577,
+        "espera_escritoras_max_us": 14527.922,
+        "fallos_recurso_ocupado": 381778,
+        "fallos_escritoras_esperando": 128398,
+        "fallos_cas": 70853,
+        "fallos_totales": 581029
+      }
+    },
+    {
+      "caso": "C4",
+      "modo": "cond",
+      "repeticion": 4,
+      "L": 8,
+      "E": 8,
+      "K": 10000,
+      "dur_lec_us": 0,
+      "dur_esc_us": 0,
+      "comando": [
+        "cond",
+        "escritores",
+        "8",
+        "8",
+        "10000",
+        "0",
+        "0",
+        "notraza"
+      ],
+      "codigo_salida": 0,
+      "salida": "modo=cond\npolitica=escritores\noperaciones_lectura=80000\noperaciones_escritura=80000\noperaciones_totales=160000\nHebras finalizadas: 16\nversion_final=80000\ndoble_version_final=160000\ninconsistencias=0\nviolaciones_exclusion=0\nmax_lectoras_simultaneas=4\ncorrecto=SI\ntiempo_pared_ms=1155.391\ntiempo_cpu_ms=2491.004\nespera_lectoras_prom_us=111.566\nespera_lectoras_max_us=1025518.341\nespera_escritoras_prom_us=90.477\nespera_escritoras_max_us=14770.037\n",
+      "errores": "",
+      "metricas": {
+        "operaciones_lectura": 80000,
+        "operaciones_escritura": 80000,
+        "operaciones_totales": 160000,
+        "version_final": 80000,
+        "doble_version_final": 160000,
+        "inconsistencias": 0,
+        "violaciones_exclusion": 0,
+        "max_lectoras_simultaneas": 4,
+        "tiempo_pared_ms": 1155.391,
+        "tiempo_cpu_ms": 2491.004,
+        "espera_lectoras_prom_us": 111.566,
+        "espera_lectoras_max_us": 1025518.341,
+        "espera_escritoras_prom_us": 90.477,
+        "espera_escritoras_max_us": 14770.037
+      }
+    },
+    {
+      "caso": "C4",
+      "modo": "cond",
+      "repeticion": 5,
+      "L": 8,
+      "E": 8,
+      "K": 10000,
+      "dur_lec_us": 0,
+      "dur_esc_us": 0,
+      "comando": [
+        "cond",
+        "escritores",
+        "8",
+        "8",
+        "10000",
+        "0",
+        "0",
+        "notraza"
+      ],
+      "codigo_salida": 0,
+      "salida": "modo=cond\npolitica=escritores\noperaciones_lectura=80000\noperaciones_escritura=80000\noperaciones_totales=160000\nHebras finalizadas: 16\nversion_final=80000\ndoble_version_final=160000\ninconsistencias=0\nviolaciones_exclusion=0\nmax_lectoras_simultaneas=3\ncorrecto=SI\ntiempo_pared_ms=1202.284\ntiempo_cpu_ms=2483.183\nespera_lectoras_prom_us=116.315\nespera_lectoras_max_us=1123265.307\nespera_escritoras_prom_us=98.222\nespera_escritoras_max_us=10948.975\n",
+      "errores": "",
+      "metricas": {
+        "operaciones_lectura": 80000,
+        "operaciones_escritura": 80000,
+        "operaciones_totales": 160000,
+        "version_final": 80000,
+        "doble_version_final": 160000,
+        "inconsistencias": 0,
+        "violaciones_exclusion": 0,
+        "max_lectoras_simultaneas": 3,
+        "tiempo_pared_ms": 1202.284,
+        "tiempo_cpu_ms": 2483.183,
+        "espera_lectoras_prom_us": 116.315,
+        "espera_lectoras_max_us": 1123265.307,
+        "espera_escritoras_prom_us": 98.222,
+        "espera_escritoras_max_us": 10948.975
+      }
+    },
+    {
+      "caso": "C4",
+      "modo": "atomic",
+      "repeticion": 5,
+      "L": 8,
+      "E": 8,
+      "K": 10000,
+      "dur_lec_us": 0,
+      "dur_esc_us": 0,
+      "comando": [
+        "atomic",
+        "escritores",
+        "8",
+        "8",
+        "10000",
+        "0",
+        "0",
+        "notraza"
+      ],
+      "codigo_salida": 0,
+      "salida": "modo=atomic\npolitica=escritores\noperaciones_lectura=80000\noperaciones_escritura=80000\noperaciones_totales=160000\nHebras finalizadas: 16\nversion_final=80000\ndoble_version_final=160000\ninconsistencias=0\nviolaciones_exclusion=0\nmax_lectoras_simultaneas=5\ncorrecto=SI\ntiempo_pared_ms=76.378\ntiempo_cpu_ms=846.091\nespera_lectoras_prom_us=6.335\nespera_lectoras_max_us=56162.612\nespera_escritoras_prom_us=2.573\nespera_escritoras_max_us=10631.347\nfallos_recurso_ocupado=182797\nfallos_escritoras_esperando=113203\nfallos_cas=33114\n",
+      "errores": "",
+      "metricas": {
+        "operaciones_lectura": 80000,
+        "operaciones_escritura": 80000,
+        "operaciones_totales": 160000,
+        "version_final": 80000,
+        "doble_version_final": 160000,
+        "inconsistencias": 0,
+        "violaciones_exclusion": 0,
+        "max_lectoras_simultaneas": 5,
+        "tiempo_pared_ms": 76.378,
+        "tiempo_cpu_ms": 846.091,
+        "espera_lectoras_prom_us": 6.335,
+        "espera_lectoras_max_us": 56162.612,
+        "espera_escritoras_prom_us": 2.573,
+        "espera_escritoras_max_us": 10631.347,
+        "fallos_recurso_ocupado": 182797,
+        "fallos_escritoras_esperando": 113203,
+        "fallos_cas": 33114,
+        "fallos_totales": 329114
+      }
+    },
+    {
+      "caso": "C5",
+      "modo": "cond",
+      "repeticion": 1,
+      "L": 8,
+      "E": 1,
+      "K": 200,
+      "dur_lec_us": 1000,
+      "dur_esc_us": 100,
+      "comando": [
+        "cond",
+        "escritores",
+        "8",
+        "1",
+        "200",
+        "1000",
+        "100",
+        "notraza"
+      ],
+      "codigo_salida": 0,
+      "salida": "modo=cond\npolitica=escritores\noperaciones_lectura=1600\noperaciones_escritura=200\noperaciones_totales=1800\nHebras finalizadas: 9\nversion_final=200\ndoble_version_final=400\ninconsistencias=0\nviolaciones_exclusion=0\nmax_lectoras_simultaneas=8\ncorrecto=SI\ntiempo_pared_ms=558.768\ntiempo_cpu_ms=251.457\nespera_lectoras_prom_us=1507.691\nespera_lectoras_max_us=72560.875\nespera_escritoras_prom_us=1208.515\nespera_escritoras_max_us=1880.628\n",
+      "errores": "",
+      "metricas": {
+        "operaciones_lectura": 1600,
+        "operaciones_escritura": 200,
+        "operaciones_totales": 1800,
+        "version_final": 200,
+        "doble_version_final": 400,
+        "inconsistencias": 0,
+        "violaciones_exclusion": 0,
+        "max_lectoras_simultaneas": 8,
+        "tiempo_pared_ms": 558.768,
+        "tiempo_cpu_ms": 251.457,
+        "espera_lectoras_prom_us": 1507.691,
+        "espera_lectoras_max_us": 72560.875,
+        "espera_escritoras_prom_us": 1208.515,
+        "espera_escritoras_max_us": 1880.628
+      }
+    },
+    {
+      "caso": "C5",
+      "modo": "atomic",
+      "repeticion": 1,
+      "L": 8,
+      "E": 1,
+      "K": 200,
+      "dur_lec_us": 1000,
+      "dur_esc_us": 100,
+      "comando": [
+        "atomic",
+        "escritores",
+        "8",
+        "1",
+        "200",
+        "1000",
+        "100",
+        "notraza"
+      ],
+      "codigo_salida": 0,
+      "salida": "modo=atomic\npolitica=escritores\noperaciones_lectura=1600\noperaciones_escritura=200\noperaciones_totales=1800\nHebras finalizadas: 9\nversion_final=200\ndoble_version_final=400\ninconsistencias=0\nviolaciones_exclusion=0\nmax_lectoras_simultaneas=8\ncorrecto=SI\ntiempo_pared_ms=604.689\ntiempo_cpu_ms=3176.804\nespera_lectoras_prom_us=1737.095\nespera_lectoras_max_us=38823.604\nespera_escritoras_prom_us=1695.140\nespera_escritoras_max_us=12423.032\nfallos_recurso_ocupado=1171729\nfallos_escritoras_esperando=2166462\nfallos_cas=767\n",
+      "errores": "",
+      "metricas": {
+        "operaciones_lectura": 1600,
+        "operaciones_escritura": 200,
+        "operaciones_totales": 1800,
+        "version_final": 200,
+        "doble_version_final": 400,
+        "inconsistencias": 0,
+        "violaciones_exclusion": 0,
+        "max_lectoras_simultaneas": 8,
+        "tiempo_pared_ms": 604.689,
+        "tiempo_cpu_ms": 3176.804,
+        "espera_lectoras_prom_us": 1737.095,
+        "espera_lectoras_max_us": 38823.604,
+        "espera_escritoras_prom_us": 1695.14,
+        "espera_escritoras_max_us": 12423.032,
+        "fallos_recurso_ocupado": 1171729,
+        "fallos_escritoras_esperando": 2166462,
+        "fallos_cas": 767,
+        "fallos_totales": 3338958
+      }
+    },
+    {
+      "caso": "C5",
+      "modo": "atomic",
+      "repeticion": 2,
+      "L": 8,
+      "E": 1,
+      "K": 200,
+      "dur_lec_us": 1000,
+      "dur_esc_us": 100,
+      "comando": [
+        "atomic",
+        "escritores",
+        "8",
+        "1",
+        "200",
+        "1000",
+        "100",
+        "notraza"
+      ],
+      "codigo_salida": 0,
+      "salida": "modo=atomic\npolitica=escritores\noperaciones_lectura=1600\noperaciones_escritura=200\noperaciones_totales=1800\nHebras finalizadas: 9\nversion_final=200\ndoble_version_final=400\ninconsistencias=0\nviolaciones_exclusion=0\nmax_lectoras_simultaneas=8\ncorrecto=SI\ntiempo_pared_ms=681.099\ntiempo_cpu_ms=3734.096\nespera_lectoras_prom_us=2048.234\nespera_lectoras_max_us=53674.451\nespera_escritoras_prom_us=1981.099\nespera_escritoras_max_us=11062.080\nfallos_recurso_ocupado=1285762\nfallos_escritoras_esperando=2535198\nfallos_cas=665\n",
+      "errores": "",
+      "metricas": {
+        "operaciones_lectura": 1600,
+        "operaciones_escritura": 200,
+        "operaciones_totales": 1800,
+        "version_final": 200,
+        "doble_version_final": 400,
+        "inconsistencias": 0,
+        "violaciones_exclusion": 0,
+        "max_lectoras_simultaneas": 8,
+        "tiempo_pared_ms": 681.099,
+        "tiempo_cpu_ms": 3734.096,
+        "espera_lectoras_prom_us": 2048.234,
+        "espera_lectoras_max_us": 53674.451,
+        "espera_escritoras_prom_us": 1981.099,
+        "espera_escritoras_max_us": 11062.08,
+        "fallos_recurso_ocupado": 1285762,
+        "fallos_escritoras_esperando": 2535198,
+        "fallos_cas": 665,
+        "fallos_totales": 3821625
+      }
+    },
+    {
+      "caso": "C5",
+      "modo": "cond",
+      "repeticion": 2,
+      "L": 8,
+      "E": 1,
+      "K": 200,
+      "dur_lec_us": 1000,
+      "dur_esc_us": 100,
+      "comando": [
+        "cond",
+        "escritores",
+        "8",
+        "1",
+        "200",
+        "1000",
+        "100",
+        "notraza"
+      ],
+      "codigo_salida": 0,
+      "salida": "modo=cond\npolitica=escritores\noperaciones_lectura=1600\noperaciones_escritura=200\noperaciones_totales=1800\nHebras finalizadas: 9\nversion_final=200\ndoble_version_final=400\ninconsistencias=0\nviolaciones_exclusion=0\nmax_lectoras_simultaneas=8\ncorrecto=SI\ntiempo_pared_ms=549.906\ntiempo_cpu_ms=233.033\nespera_lectoras_prom_us=1496.219\nespera_lectoras_max_us=91014.112\nespera_escritoras_prom_us=1139.086\nespera_escritoras_max_us=2030.489\n",
+      "errores": "",
+      "metricas": {
+        "operaciones_lectura": 1600,
+        "operaciones_escritura": 200,
+        "operaciones_totales": 1800,
+        "version_final": 200,
+        "doble_version_final": 400,
+        "inconsistencias": 0,
+        "violaciones_exclusion": 0,
+        "max_lectoras_simultaneas": 8,
+        "tiempo_pared_ms": 549.906,
+        "tiempo_cpu_ms": 233.033,
+        "espera_lectoras_prom_us": 1496.219,
+        "espera_lectoras_max_us": 91014.112,
+        "espera_escritoras_prom_us": 1139.086,
+        "espera_escritoras_max_us": 2030.489
+      }
+    },
+    {
+      "caso": "C5",
+      "modo": "cond",
+      "repeticion": 3,
+      "L": 8,
+      "E": 1,
+      "K": 200,
+      "dur_lec_us": 1000,
+      "dur_esc_us": 100,
+      "comando": [
+        "cond",
+        "escritores",
+        "8",
+        "1",
+        "200",
+        "1000",
+        "100",
+        "notraza"
+      ],
+      "codigo_salida": 0,
+      "salida": "modo=cond\npolitica=escritores\noperaciones_lectura=1600\noperaciones_escritura=200\noperaciones_totales=1800\nHebras finalizadas: 9\nversion_final=200\ndoble_version_final=400\ninconsistencias=0\nviolaciones_exclusion=0\nmax_lectoras_simultaneas=8\ncorrecto=SI\ntiempo_pared_ms=538.036\ntiempo_cpu_ms=228.942\nespera_lectoras_prom_us=1488.352\nespera_lectoras_max_us=79677.878\nespera_escritoras_prom_us=1151.993\nespera_escritoras_max_us=2557.435\n",
+      "errores": "",
+      "metricas": {
+        "operaciones_lectura": 1600,
+        "operaciones_escritura": 200,
+        "operaciones_totales": 1800,
+        "version_final": 200,
+        "doble_version_final": 400,
+        "inconsistencias": 0,
+        "violaciones_exclusion": 0,
+        "max_lectoras_simultaneas": 8,
+        "tiempo_pared_ms": 538.036,
+        "tiempo_cpu_ms": 228.942,
+        "espera_lectoras_prom_us": 1488.352,
+        "espera_lectoras_max_us": 79677.878,
+        "espera_escritoras_prom_us": 1151.993,
+        "espera_escritoras_max_us": 2557.435
+      }
+    },
+    {
+      "caso": "C5",
+      "modo": "atomic",
+      "repeticion": 3,
+      "L": 8,
+      "E": 1,
+      "K": 200,
+      "dur_lec_us": 1000,
+      "dur_esc_us": 100,
+      "comando": [
+        "atomic",
+        "escritores",
+        "8",
+        "1",
+        "200",
+        "1000",
+        "100",
+        "notraza"
+      ],
+      "codigo_salida": 0,
+      "salida": "modo=atomic\npolitica=escritores\noperaciones_lectura=1600\noperaciones_escritura=200\noperaciones_totales=1800\nHebras finalizadas: 9\nversion_final=200\ndoble_version_final=400\ninconsistencias=0\nviolaciones_exclusion=0\nmax_lectoras_simultaneas=8\ncorrecto=SI\ntiempo_pared_ms=781.560\ntiempo_cpu_ms=4583.392\nespera_lectoras_prom_us=2540.454\nespera_lectoras_max_us=73007.421\nespera_escritoras_prom_us=2284.652\nespera_escritoras_max_us=17012.456\nfallos_recurso_ocupado=1590342\nfallos_escritoras_esperando=2686775\nfallos_cas=637\n",
+      "errores": "",
+      "metricas": {
+        "operaciones_lectura": 1600,
+        "operaciones_escritura": 200,
+        "operaciones_totales": 1800,
+        "version_final": 200,
+        "doble_version_final": 400,
+        "inconsistencias": 0,
+        "violaciones_exclusion": 0,
+        "max_lectoras_simultaneas": 8,
+        "tiempo_pared_ms": 781.56,
+        "tiempo_cpu_ms": 4583.392,
+        "espera_lectoras_prom_us": 2540.454,
+        "espera_lectoras_max_us": 73007.421,
+        "espera_escritoras_prom_us": 2284.652,
+        "espera_escritoras_max_us": 17012.456,
+        "fallos_recurso_ocupado": 1590342,
+        "fallos_escritoras_esperando": 2686775,
+        "fallos_cas": 637,
+        "fallos_totales": 4277754
+      }
+    },
+    {
+      "caso": "C5",
+      "modo": "atomic",
+      "repeticion": 4,
+      "L": 8,
+      "E": 1,
+      "K": 200,
+      "dur_lec_us": 1000,
+      "dur_esc_us": 100,
+      "comando": [
+        "atomic",
+        "escritores",
+        "8",
+        "1",
+        "200",
+        "1000",
+        "100",
+        "notraza"
+      ],
+      "codigo_salida": 0,
+      "salida": "modo=atomic\npolitica=escritores\noperaciones_lectura=1600\noperaciones_escritura=200\noperaciones_totales=1800\nHebras finalizadas: 9\nversion_final=200\ndoble_version_final=400\ninconsistencias=0\nviolaciones_exclusion=0\nmax_lectoras_simultaneas=8\ncorrecto=SI\ntiempo_pared_ms=686.895\ntiempo_cpu_ms=3875.332\nespera_lectoras_prom_us=2115.196\nespera_lectoras_max_us=43343.968\nespera_escritoras_prom_us=2123.113\nespera_escritoras_max_us=13434.341\nfallos_recurso_ocupado=1237845\nfallos_escritoras_esperando=2519220\nfallos_cas=836\n",
+      "errores": "",
+      "metricas": {
+        "operaciones_lectura": 1600,
+        "operaciones_escritura": 200,
+        "operaciones_totales": 1800,
+        "version_final": 200,
+        "doble_version_final": 400,
+        "inconsistencias": 0,
+        "violaciones_exclusion": 0,
+        "max_lectoras_simultaneas": 8,
+        "tiempo_pared_ms": 686.895,
+        "tiempo_cpu_ms": 3875.332,
+        "espera_lectoras_prom_us": 2115.196,
+        "espera_lectoras_max_us": 43343.968,
+        "espera_escritoras_prom_us": 2123.113,
+        "espera_escritoras_max_us": 13434.341,
+        "fallos_recurso_ocupado": 1237845,
+        "fallos_escritoras_esperando": 2519220,
+        "fallos_cas": 836,
+        "fallos_totales": 3757901
+      }
+    },
+    {
+      "caso": "C5",
+      "modo": "cond",
+      "repeticion": 4,
+      "L": 8,
+      "E": 1,
+      "K": 200,
+      "dur_lec_us": 1000,
+      "dur_esc_us": 100,
+      "comando": [
+        "cond",
+        "escritores",
+        "8",
+        "1",
+        "200",
+        "1000",
+        "100",
+        "notraza"
+      ],
+      "codigo_salida": 0,
+      "salida": "modo=cond\npolitica=escritores\noperaciones_lectura=1600\noperaciones_escritura=200\noperaciones_totales=1800\nHebras finalizadas: 9\nversion_final=200\ndoble_version_final=400\ninconsistencias=0\nviolaciones_exclusion=0\nmax_lectoras_simultaneas=8\ncorrecto=SI\ntiempo_pared_ms=512.464\ntiempo_cpu_ms=221.945\nespera_lectoras_prom_us=1350.291\nespera_lectoras_max_us=68719.587\nespera_escritoras_prom_us=1050.519\nespera_escritoras_max_us=1821.607\n",
+      "errores": "",
+      "metricas": {
+        "operaciones_lectura": 1600,
+        "operaciones_escritura": 200,
+        "operaciones_totales": 1800,
+        "version_final": 200,
+        "doble_version_final": 400,
+        "inconsistencias": 0,
+        "violaciones_exclusion": 0,
+        "max_lectoras_simultaneas": 8,
+        "tiempo_pared_ms": 512.464,
+        "tiempo_cpu_ms": 221.945,
+        "espera_lectoras_prom_us": 1350.291,
+        "espera_lectoras_max_us": 68719.587,
+        "espera_escritoras_prom_us": 1050.519,
+        "espera_escritoras_max_us": 1821.607
+      }
+    },
+    {
+      "caso": "C5",
+      "modo": "cond",
+      "repeticion": 5,
+      "L": 8,
+      "E": 1,
+      "K": 200,
+      "dur_lec_us": 1000,
+      "dur_esc_us": 100,
+      "comando": [
+        "cond",
+        "escritores",
+        "8",
+        "1",
+        "200",
+        "1000",
+        "100",
+        "notraza"
+      ],
+      "codigo_salida": 0,
+      "salida": "modo=cond\npolitica=escritores\noperaciones_lectura=1600\noperaciones_escritura=200\noperaciones_totales=1800\nHebras finalizadas: 9\nversion_final=200\ndoble_version_final=400\ninconsistencias=0\nviolaciones_exclusion=0\nmax_lectoras_simultaneas=8\ncorrecto=SI\ntiempo_pared_ms=535.967\ntiempo_cpu_ms=221.600\nespera_lectoras_prom_us=1433.785\nespera_lectoras_max_us=165646.118\nespera_escritoras_prom_us=1098.628\nespera_escritoras_max_us=2065.611\n",
+      "errores": "",
+      "metricas": {
+        "operaciones_lectura": 1600,
+        "operaciones_escritura": 200,
+        "operaciones_totales": 1800,
+        "version_final": 200,
+        "doble_version_final": 400,
+        "inconsistencias": 0,
+        "violaciones_exclusion": 0,
+        "max_lectoras_simultaneas": 8,
+        "tiempo_pared_ms": 535.967,
+        "tiempo_cpu_ms": 221.6,
+        "espera_lectoras_prom_us": 1433.785,
+        "espera_lectoras_max_us": 165646.118,
+        "espera_escritoras_prom_us": 1098.628,
+        "espera_escritoras_max_us": 2065.611
+      }
+    },
+    {
+      "caso": "C5",
+      "modo": "atomic",
+      "repeticion": 5,
+      "L": 8,
+      "E": 1,
+      "K": 200,
+      "dur_lec_us": 1000,
+      "dur_esc_us": 100,
+      "comando": [
+        "atomic",
+        "escritores",
+        "8",
+        "1",
+        "200",
+        "1000",
+        "100",
+        "notraza"
+      ],
+      "codigo_salida": 0,
+      "salida": "modo=atomic\npolitica=escritores\noperaciones_lectura=1600\noperaciones_escritura=200\noperaciones_totales=1800\nHebras finalizadas: 9\nversion_final=200\ndoble_version_final=400\ninconsistencias=0\nviolaciones_exclusion=0\nmax_lectoras_simultaneas=8\ncorrecto=SI\ntiempo_pared_ms=613.424\ntiempo_cpu_ms=3141.963\nespera_lectoras_prom_us=1719.601\nespera_lectoras_max_us=82108.863\nespera_escritoras_prom_us=1662.729\nespera_escritoras_max_us=12520.751\nfallos_recurso_ocupado=1074860\nfallos_escritoras_esperando=2033515\nfallos_cas=739\n",
+      "errores": "",
+      "metricas": {
+        "operaciones_lectura": 1600,
+        "operaciones_escritura": 200,
+        "operaciones_totales": 1800,
+        "version_final": 200,
+        "doble_version_final": 400,
+        "inconsistencias": 0,
+        "violaciones_exclusion": 0,
+        "max_lectoras_simultaneas": 8,
+        "tiempo_pared_ms": 613.424,
+        "tiempo_cpu_ms": 3141.963,
+        "espera_lectoras_prom_us": 1719.601,
+        "espera_lectoras_max_us": 82108.863,
+        "espera_escritoras_prom_us": 1662.729,
+        "espera_escritoras_max_us": 12520.751,
+        "fallos_recurso_ocupado": 1074860,
+        "fallos_escritoras_esperando": 2033515,
+        "fallos_cas": 739,
+        "fallos_totales": 3109114
+      }
+    }
+  ],
+  "resumen": [
+    {
+      "caso": "C1",
+      "modo": "cond",
+      "repeticiones": 5,
+      "metricas": {
+        "operaciones_lectura": {
+          "media": 20,
+          "minimo": 20,
+          "maximo": 20,
+          "desviacion_estandar": 0.0
+        },
+        "operaciones_escritura": {
+          "media": 20,
+          "minimo": 20,
+          "maximo": 20,
+          "desviacion_estandar": 0.0
+        },
+        "operaciones_totales": {
+          "media": 40,
+          "minimo": 40,
+          "maximo": 40,
+          "desviacion_estandar": 0.0
+        },
+        "version_final": {
+          "media": 20,
+          "minimo": 20,
+          "maximo": 20,
+          "desviacion_estandar": 0.0
+        },
+        "doble_version_final": {
+          "media": 40,
+          "minimo": 40,
+          "maximo": 40,
+          "desviacion_estandar": 0.0
+        },
+        "inconsistencias": {
+          "media": 0,
+          "minimo": 0,
+          "maximo": 0,
+          "desviacion_estandar": 0.0
+        },
+        "violaciones_exclusion": {
+          "media": 0,
+          "minimo": 0,
+          "maximo": 0,
+          "desviacion_estandar": 0.0
+        },
+        "max_lectoras_simultaneas": {
+          "media": 1,
+          "minimo": 1,
+          "maximo": 1,
+          "desviacion_estandar": 0.0
+        },
+        "tiempo_pared_ms": {
+          "media": 27.1484,
+          "minimo": 26.575,
+          "maximo": 28.002,
+          "desviacion_estandar": 0.5319053487228715
+        },
+        "tiempo_cpu_ms": {
+          "media": 2.8308,
+          "minimo": 2.578,
+          "maximo": 3.316,
+          "desviacion_estandar": 0.30659207426155033
+        },
+        "espera_lectoras_prom_us": {
+          "media": 688.047,
+          "minimo": 663.969,
+          "maximo": 734.882,
+          "desviacion_estandar": 27.90416554029161
+        },
+        "espera_lectoras_max_us": {
+          "media": 13753.8768,
+          "minimo": 13271.0,
+          "maximo": 14690.422,
+          "desviacion_estandar": 558.1885607388424
+        },
+        "espera_escritoras_prom_us": {
+          "media": 35.673,
+          "minimo": 32.614,
+          "maximo": 39.765,
+          "desviacion_estandar": 2.7324763493944477
+        },
+        "espera_escritoras_max_us": {
+          "media": 705.4112,
+          "minimo": 643.491,
+          "maximo": 787.641,
+          "desviacion_estandar": 55.17660529789776
+        }
+      }
+    },
+    {
+      "caso": "C1",
+      "modo": "atomic",
+      "repeticiones": 5,
+      "metricas": {
+        "operaciones_lectura": {
+          "media": 20,
+          "minimo": 20,
+          "maximo": 20,
+          "desviacion_estandar": 0.0
+        },
+        "operaciones_escritura": {
+          "media": 20,
+          "minimo": 20,
+          "maximo": 20,
+          "desviacion_estandar": 0.0
+        },
+        "operaciones_totales": {
+          "media": 40,
+          "minimo": 40,
+          "maximo": 40,
+          "desviacion_estandar": 0.0
+        },
+        "version_final": {
+          "media": 20,
+          "minimo": 20,
+          "maximo": 20,
+          "desviacion_estandar": 0.0
+        },
+        "doble_version_final": {
+          "media": 40,
+          "minimo": 40,
+          "maximo": 40,
+          "desviacion_estandar": 0.0
+        },
+        "inconsistencias": {
+          "media": 0,
+          "minimo": 0,
+          "maximo": 0,
+          "desviacion_estandar": 0.0
+        },
+        "violaciones_exclusion": {
+          "media": 0,
+          "minimo": 0,
+          "maximo": 0,
+          "desviacion_estandar": 0.0
+        },
+        "max_lectoras_simultaneas": {
+          "media": 1,
+          "minimo": 1,
+          "maximo": 1,
+          "desviacion_estandar": 0.0
+        },
+        "tiempo_pared_ms": {
+          "media": 27.273600000000002,
+          "minimo": 26.909,
+          "maximo": 27.64,
+          "desviacion_estandar": 0.27607571425244987
+        },
+        "tiempo_cpu_ms": {
+          "media": 26.842200000000002,
+          "minimo": 25.917,
+          "maximo": 27.414,
+          "desviacion_estandar": 0.5764709012604192
+        },
+        "espera_lectoras_prom_us": {
+          "media": 663.8294,
+          "minimo": 635.268,
+          "maximo": 695.515,
+          "desviacion_estandar": 24.145917166262276
+        },
+        "espera_lectoras_max_us": {
+          "media": 1616.8324,
+          "minimo": 1292.169,
+          "maximo": 1852.677,
+          "desviacion_estandar": 280.5939167057974
+        },
+        "espera_escritoras_prom_us": {
+          "media": 586.7296,
+          "minimo": 551.164,
+          "maximo": 632.434,
+          "desviacion_estandar": 31.467405410996307
+        },
+        "espera_escritoras_max_us": {
+          "media": 958.4518,
+          "minimo": 765.233,
+          "maximo": 1407.251,
+          "desviacion_estandar": 278.0256362202953
+        },
+        "fallos_recurso_ocupado": {
+          "media": 37936.4,
+          "minimo": 31057,
+          "maximo": 41023,
+          "desviacion_estandar": 4025.5204384029653
+        },
+        "fallos_escritoras_esperando": {
+          "media": 123.2,
+          "minimo": 17,
+          "maximo": 240,
+          "desviacion_estandar": 92.11243130001509
+        },
+        "fallos_cas": {
+          "media": 0.6,
+          "minimo": 0,
+          "maximo": 2,
+          "desviacion_estandar": 0.8944271909999159
+        },
+        "fallos_totales": {
+          "media": 38060.2,
+          "minimo": 31109,
+          "maximo": 41209,
+          "desviacion_estandar": 4063.195749653221
+        }
+      }
+    },
+    {
+      "caso": "C2",
+      "modo": "cond",
+      "repeticiones": 5,
+      "metricas": {
+        "operaciones_lectura": {
+          "media": 600,
+          "minimo": 600,
+          "maximo": 600,
+          "desviacion_estandar": 0.0
+        },
+        "operaciones_escritura": {
+          "media": 200,
+          "minimo": 200,
+          "maximo": 200,
+          "desviacion_estandar": 0.0
+        },
+        "operaciones_totales": {
+          "media": 800,
+          "minimo": 800,
+          "maximo": 800,
+          "desviacion_estandar": 0.0
+        },
+        "version_final": {
+          "media": 200,
+          "minimo": 200,
+          "maximo": 200,
+          "desviacion_estandar": 0.0
+        },
+        "doble_version_final": {
+          "media": 400,
+          "minimo": 400,
+          "maximo": 400,
+          "desviacion_estandar": 0.0
+        },
+        "inconsistencias": {
+          "media": 0,
+          "minimo": 0,
+          "maximo": 0,
+          "desviacion_estandar": 0.0
+        },
+        "violaciones_exclusion": {
+          "media": 0,
+          "minimo": 0,
+          "maximo": 0,
+          "desviacion_estandar": 0.0
+        },
+        "max_lectoras_simultaneas": {
+          "media": 6,
+          "minimo": 6,
+          "maximo": 6,
+          "desviacion_estandar": 0.0
+        },
+        "tiempo_pared_ms": {
+          "media": 259.8386,
+          "minimo": 238.456,
+          "maximo": 274.849,
+          "desviacion_estandar": 14.519467287059811
+        },
+        "tiempo_cpu_ms": {
+          "media": 99.4198,
+          "minimo": 86.53,
+          "maximo": 105.491,
+          "desviacion_estandar": 8.16682574198813
+        },
+        "espera_lectoras_prom_us": {
+          "media": 2193.291,
+          "minimo": 2005.653,
+          "maximo": 2301.294,
+          "desviacion_estandar": 122.53777215005988
+        },
+        "espera_lectoras_max_us": {
+          "media": 102446.0586,
+          "minimo": 86905.602,
+          "maximo": 123199.0,
+          "desviacion_estandar": 15135.136127025084
+        },
+        "espera_escritoras_prom_us": {
+          "media": 621.114,
+          "minimo": 550.413,
+          "maximo": 697.514,
+          "desviacion_estandar": 59.65834998556364
+        },
+        "espera_escritoras_max_us": {
+          "media": 81944.1924,
+          "minimo": 66971.994,
+          "maximo": 89095.554,
+          "desviacion_estandar": 9551.863260851402
+        }
+      }
+    },
+    {
+      "caso": "C2",
+      "modo": "atomic",
+      "repeticiones": 5,
+      "metricas": {
+        "operaciones_lectura": {
+          "media": 600,
+          "minimo": 600,
+          "maximo": 600,
+          "desviacion_estandar": 0.0
+        },
+        "operaciones_escritura": {
+          "media": 200,
+          "minimo": 200,
+          "maximo": 200,
+          "desviacion_estandar": 0.0
+        },
+        "operaciones_totales": {
+          "media": 800,
+          "minimo": 800,
+          "maximo": 800,
+          "desviacion_estandar": 0.0
+        },
+        "version_final": {
+          "media": 200,
+          "minimo": 200,
+          "maximo": 200,
+          "desviacion_estandar": 0.0
+        },
+        "doble_version_final": {
+          "media": 400,
+          "minimo": 400,
+          "maximo": 400,
+          "desviacion_estandar": 0.0
+        },
+        "inconsistencias": {
+          "media": 0,
+          "minimo": 0,
+          "maximo": 0,
+          "desviacion_estandar": 0.0
+        },
+        "violaciones_exclusion": {
+          "media": 0,
+          "minimo": 0,
+          "maximo": 0,
+          "desviacion_estandar": 0.0
+        },
+        "max_lectoras_simultaneas": {
+          "media": 6,
+          "minimo": 6,
+          "maximo": 6,
+          "desviacion_estandar": 0.0
+        },
+        "tiempo_pared_ms": {
+          "media": 236.451,
+          "minimo": 190.412,
+          "maximo": 261.816,
+          "desviacion_estandar": 30.14370330599742
+        },
+        "tiempo_cpu_ms": {
+          "media": 1394.4116,
+          "minimo": 1116.019,
+          "maximo": 1549.431,
+          "desviacion_estandar": 183.5695068871734
+        },
+        "espera_lectoras_prom_us": {
+          "media": 1925.7744,
+          "minimo": 1574.887,
+          "maximo": 2121.211,
+          "desviacion_estandar": 221.78593530654732
+        },
+        "espera_lectoras_max_us": {
+          "media": 188299.0852,
+          "minimo": 153127.372,
+          "maximo": 219219.768,
+          "desviacion_estandar": 30612.893461856915
+        },
+        "espera_escritoras_prom_us": {
+          "media": 1061.5701999999999,
+          "minimo": 786.458,
+          "maximo": 1304.693,
+          "desviacion_estandar": 225.300699818487
+        },
+        "espera_escritoras_max_us": {
+          "media": 36130.4052,
+          "minimo": 9828.966,
+          "maximo": 60498.939,
+          "desviacion_estandar": 22499.64290188078
+        },
+        "fallos_recurso_ocupado": {
+          "media": 1293743.8,
+          "minimo": 1254735,
+          "maximo": 1352886,
+          "desviacion_estandar": 40035.28472110571
+        },
+        "fallos_escritoras_esperando": {
+          "media": 113381.8,
+          "minimo": 31881,
+          "maximo": 141869,
+          "desviacion_estandar": 45852.00632142502
+        },
+        "fallos_cas": {
+          "media": 79.2,
+          "minimo": 42,
+          "maximo": 134,
+          "desviacion_estandar": 38.27139924277658
+        },
+        "fallos_totales": {
+          "media": 1407204.8,
+          "minimo": 1286665,
+          "maximo": 1481760,
+          "desviacion_estandar": 73587.22201714099
+        }
+      }
+    },
+    {
+      "caso": "C3",
+      "modo": "cond",
+      "repeticiones": 5,
+      "metricas": {
+        "operaciones_lectura": {
+          "media": 200,
+          "minimo": 200,
+          "maximo": 200,
+          "desviacion_estandar": 0.0
+        },
+        "operaciones_escritura": {
+          "media": 600,
+          "minimo": 600,
+          "maximo": 600,
+          "desviacion_estandar": 0.0
+        },
+        "operaciones_totales": {
+          "media": 800,
+          "minimo": 800,
+          "maximo": 800,
+          "desviacion_estandar": 0.0
+        },
+        "version_final": {
+          "media": 600,
+          "minimo": 600,
+          "maximo": 600,
+          "desviacion_estandar": 0.0
+        },
+        "doble_version_final": {
+          "media": 1200,
+          "minimo": 1200,
+          "maximo": 1200,
+          "desviacion_estandar": 0.0
+        },
+        "inconsistencias": {
+          "media": 0,
+          "minimo": 0,
+          "maximo": 0,
+          "desviacion_estandar": 0.0
+        },
+        "violaciones_exclusion": {
+          "media": 0,
+          "minimo": 0,
+          "maximo": 0,
+          "desviacion_estandar": 0.0
+        },
+        "max_lectoras_simultaneas": {
+          "media": 2,
+          "minimo": 2,
+          "maximo": 2,
+          "desviacion_estandar": 0.0
+        },
+        "tiempo_pared_ms": {
+          "media": 391.584,
+          "minimo": 367.095,
+          "maximo": 417.057,
+          "desviacion_estandar": 22.527379141835382
+        },
+        "tiempo_cpu_ms": {
+          "media": 254.875,
+          "minimo": 240.299,
+          "maximo": 266.139,
+          "desviacion_estandar": 10.371864851606967
+        },
+        "espera_lectoras_prom_us": {
+          "media": 3212.9501999999998,
+          "minimo": 2984.228,
+          "maximo": 3443.107,
+          "desviacion_estandar": 199.06605691503506
+        },
+        "espera_lectoras_max_us": {
+          "media": 321577.0294,
+          "minimo": 298834.673,
+          "maximo": 344393.545,
+          "desviacion_estandar": 19911.148291213154
+        },
+        "espera_escritoras_prom_us": {
+          "media": 2586.0632,
+          "minimo": 2400.278,
+          "maximo": 2745.1,
+          "desviacion_estandar": 133.93000566415282
+        },
+        "espera_escritoras_max_us": {
+          "media": 20121.2922,
+          "minimo": 14014.888,
+          "maximo": 29584.125,
+          "desviacion_estandar": 6366.384089537223
+        }
+      }
+    },
+    {
+      "caso": "C3",
+      "modo": "atomic",
+      "repeticiones": 5,
+      "metricas": {
+        "operaciones_lectura": {
+          "media": 200,
+          "minimo": 200,
+          "maximo": 200,
+          "desviacion_estandar": 0.0
+        },
+        "operaciones_escritura": {
+          "media": 600,
+          "minimo": 600,
+          "maximo": 600,
+          "desviacion_estandar": 0.0
+        },
+        "operaciones_totales": {
+          "media": 800,
+          "minimo": 800,
+          "maximo": 800,
+          "desviacion_estandar": 0.0
+        },
+        "version_final": {
+          "media": 600,
+          "minimo": 600,
+          "maximo": 600,
+          "desviacion_estandar": 0.0
+        },
+        "doble_version_final": {
+          "media": 1200,
+          "minimo": 1200,
+          "maximo": 1200,
+          "desviacion_estandar": 0.0
+        },
+        "inconsistencias": {
+          "media": 0,
+          "minimo": 0,
+          "maximo": 0,
+          "desviacion_estandar": 0.0
+        },
+        "violaciones_exclusion": {
+          "media": 0,
+          "minimo": 0,
+          "maximo": 0,
+          "desviacion_estandar": 0.0
+        },
+        "max_lectoras_simultaneas": {
+          "media": 2,
+          "minimo": 2,
+          "maximo": 2,
+          "desviacion_estandar": 0.0
+        },
+        "tiempo_pared_ms": {
+          "media": 362.6476,
+          "minimo": 316.255,
+          "maximo": 415.947,
+          "desviacion_estandar": 43.17793334331786
+        },
+        "tiempo_cpu_ms": {
+          "media": 2036.5534,
+          "minimo": 1721.633,
+          "maximo": 2392.225,
+          "desviacion_estandar": 292.63563729115424
+        },
+        "espera_lectoras_prom_us": {
+          "media": 2867.5832,
+          "minimo": 2453.429,
+          "maximo": 3325.204,
+          "desviacion_estandar": 361.55147474488336
+        },
+        "espera_lectoras_max_us": {
+          "media": 289637.2928,
+          "minimo": 247298.191,
+          "maximo": 333836.669,
+          "desviacion_estandar": 35214.772325564074
+        },
+        "espera_escritoras_prom_us": {
+          "media": 2381.5966,
+          "minimo": 2017.406,
+          "maximo": 2805.762,
+          "desviacion_estandar": 350.79672173468214
+        },
+        "espera_escritoras_max_us": {
+          "media": 35544.3924,
+          "minimo": 21589.675,
+          "maximo": 44785.039,
+          "desviacion_estandar": 10635.123580821511
+        },
+        "fallos_recurso_ocupado": {
+          "media": 2157985.2,
+          "minimo": 2011719,
+          "maximo": 2434033,
+          "desviacion_estandar": 176001.3861343143
+        },
+        "fallos_escritoras_esperando": {
+          "media": 9427.4,
+          "minimo": 3478,
+          "maximo": 21609,
+          "desviacion_estandar": 7709.4201014084065
+        },
+        "fallos_cas": {
+          "media": 288.4,
+          "minimo": 232,
+          "maximo": 350,
+          "desviacion_estandar": 50.34679731621466
+        },
+        "fallos_totales": {
+          "media": 2167701,
+          "minimo": 2033570,
+          "maximo": 2438390,
+          "desviacion_estandar": 170831.87252968925
+        }
+      }
+    },
+    {
+      "caso": "C4",
+      "modo": "cond",
+      "repeticiones": 5,
+      "metricas": {
+        "operaciones_lectura": {
+          "media": 80000,
+          "minimo": 80000,
+          "maximo": 80000,
+          "desviacion_estandar": 0.0
+        },
+        "operaciones_escritura": {
+          "media": 80000,
+          "minimo": 80000,
+          "maximo": 80000,
+          "desviacion_estandar": 0.0
+        },
+        "operaciones_totales": {
+          "media": 160000,
+          "minimo": 160000,
+          "maximo": 160000,
+          "desviacion_estandar": 0.0
+        },
+        "version_final": {
+          "media": 80000,
+          "minimo": 80000,
+          "maximo": 80000,
+          "desviacion_estandar": 0.0
+        },
+        "doble_version_final": {
+          "media": 160000,
+          "minimo": 160000,
+          "maximo": 160000,
+          "desviacion_estandar": 0.0
+        },
+        "inconsistencias": {
+          "media": 0,
+          "minimo": 0,
+          "maximo": 0,
+          "desviacion_estandar": 0.0
+        },
+        "violaciones_exclusion": {
+          "media": 0,
+          "minimo": 0,
+          "maximo": 0,
+          "desviacion_estandar": 0.0
+        },
+        "max_lectoras_simultaneas": {
+          "media": 3.8,
+          "minimo": 3,
+          "maximo": 4,
+          "desviacion_estandar": 0.4472135954999579
+        },
+        "tiempo_pared_ms": {
+          "media": 1189.062,
+          "minimo": 1053.263,
+          "maximo": 1267.589,
+          "desviacion_estandar": 89.38256191226563
+        },
+        "tiempo_cpu_ms": {
+          "media": 2572.7616,
+          "minimo": 2171.635,
+          "maximo": 2877.944,
+          "desviacion_estandar": 291.62745475057716
+        },
+        "espera_lectoras_prom_us": {
+          "media": 114.9832,
+          "minimo": 101.694,
+          "maximo": 122.674,
+          "desviacion_estandar": 8.778424841621645
+        },
+        "espera_lectoras_max_us": {
+          "media": 1075793.4766,
+          "minimo": 945343.726,
+          "maximo": 1143830.051,
+          "desviacion_estandar": 87579.20169054157
+        },
+        "espera_escritoras_prom_us": {
+          "media": 94.021,
+          "minimo": 79.96,
+          "maximo": 100.97,
+          "desviacion_estandar": 8.91453425592162
+        },
+        "espera_escritoras_max_us": {
+          "media": 12172.828800000001,
+          "minimo": 8344.323,
+          "maximo": 14785.913,
+          "desviacion_estandar": 2727.357559257715
+        }
+      }
+    },
+    {
+      "caso": "C4",
+      "modo": "atomic",
+      "repeticiones": 5,
+      "metricas": {
+        "operaciones_lectura": {
+          "media": 80000,
+          "minimo": 80000,
+          "maximo": 80000,
+          "desviacion_estandar": 0.0
+        },
+        "operaciones_escritura": {
+          "media": 80000,
+          "minimo": 80000,
+          "maximo": 80000,
+          "desviacion_estandar": 0.0
+        },
+        "operaciones_totales": {
+          "media": 160000,
+          "minimo": 160000,
+          "maximo": 160000,
+          "desviacion_estandar": 0.0
+        },
+        "version_final": {
+          "media": 80000,
+          "minimo": 80000,
+          "maximo": 80000,
+          "desviacion_estandar": 0.0
+        },
+        "doble_version_final": {
+          "media": 160000,
+          "minimo": 160000,
+          "maximo": 160000,
+          "desviacion_estandar": 0.0
+        },
+        "inconsistencias": {
+          "media": 0,
+          "minimo": 0,
+          "maximo": 0,
+          "desviacion_estandar": 0.0
+        },
+        "violaciones_exclusion": {
+          "media": 0,
+          "minimo": 0,
+          "maximo": 0,
+          "desviacion_estandar": 0.0
+        },
+        "max_lectoras_simultaneas": {
+          "media": 5,
+          "minimo": 5,
+          "maximo": 5,
+          "desviacion_estandar": 0.0
+        },
+        "tiempo_pared_ms": {
+          "media": 86.6638,
+          "minimo": 76.378,
+          "maximo": 104.136,
+          "desviacion_estandar": 11.129121986931402
+        },
+        "tiempo_cpu_ms": {
+          "media": 1017.2768,
+          "minimo": 846.091,
+          "maximo": 1227.454,
+          "desviacion_estandar": 169.83783682884092
+        },
+        "espera_lectoras_prom_us": {
+          "media": 7.5668,
+          "minimo": 6.335,
+          "maximo": 9.39,
+          "desviacion_estandar": 1.2100787990870678
+        },
+        "espera_lectoras_max_us": {
+          "media": 60198.2684,
+          "minimo": 49955.455,
+          "maximo": 75469.115,
+          "desviacion_estandar": 9670.854443866805
+        },
+        "espera_escritoras_prom_us": {
+          "media": 3.4208,
+          "minimo": 2.573,
+          "maximo": 4.577,
+          "desviacion_estandar": 0.9385655011771953
+        },
+        "espera_escritoras_max_us": {
+          "media": 18138.9314,
+          "minimo": 10631.347,
+          "maximo": 25119.355,
+          "desviacion_estandar": 5975.696557381265
+        },
+        "fallos_recurso_ocupado": {
+          "media": 297441.6,
+          "minimo": 182797,
+          "maximo": 433628,
+          "desviacion_estandar": 106572.47125454115
+        },
+        "fallos_escritoras_esperando": {
+          "media": 136640.4,
+          "minimo": 113203,
+          "maximo": 169821,
+          "desviacion_estandar": 23566.831093721532
+        },
+        "fallos_cas": {
+          "media": 51609.4,
+          "minimo": 33114,
+          "maximo": 70853,
+          "desviacion_estandar": 14088.419971735653
+        },
+        "fallos_totales": {
+          "media": 485691.4,
+          "minimo": 329114,
+          "maximo": 652938,
+          "desviacion_estandar": 129611.5409591291
+        }
+      }
+    },
+    {
+      "caso": "C5",
+      "modo": "cond",
+      "repeticiones": 5,
+      "metricas": {
+        "operaciones_lectura": {
+          "media": 1600,
+          "minimo": 1600,
+          "maximo": 1600,
+          "desviacion_estandar": 0.0
+        },
+        "operaciones_escritura": {
+          "media": 200,
+          "minimo": 200,
+          "maximo": 200,
+          "desviacion_estandar": 0.0
+        },
+        "operaciones_totales": {
+          "media": 1800,
+          "minimo": 1800,
+          "maximo": 1800,
+          "desviacion_estandar": 0.0
+        },
+        "version_final": {
+          "media": 200,
+          "minimo": 200,
+          "maximo": 200,
+          "desviacion_estandar": 0.0
+        },
+        "doble_version_final": {
+          "media": 400,
+          "minimo": 400,
+          "maximo": 400,
+          "desviacion_estandar": 0.0
+        },
+        "inconsistencias": {
+          "media": 0,
+          "minimo": 0,
+          "maximo": 0,
+          "desviacion_estandar": 0.0
+        },
+        "violaciones_exclusion": {
+          "media": 0,
+          "minimo": 0,
+          "maximo": 0,
+          "desviacion_estandar": 0.0
+        },
+        "max_lectoras_simultaneas": {
+          "media": 8,
+          "minimo": 8,
+          "maximo": 8,
+          "desviacion_estandar": 0.0
+        },
+        "tiempo_pared_ms": {
+          "media": 539.0282,
+          "minimo": 512.464,
+          "maximo": 558.768,
+          "desviacion_estandar": 17.49284399976171
+        },
+        "tiempo_cpu_ms": {
+          "media": 231.3954,
+          "minimo": 221.6,
+          "maximo": 251.457,
+          "desviacion_estandar": 12.210944078980953
+        },
+        "espera_lectoras_prom_us": {
+          "media": 1455.2676000000001,
+          "minimo": 1350.291,
+          "maximo": 1507.691,
+          "desviacion_estandar": 65.19470109449084
+        },
+        "espera_lectoras_max_us": {
+          "media": 95523.71399999999,
+          "minimo": 68719.587,
+          "maximo": 165646.118,
+          "desviacion_estandar": 40107.14328722679
+        },
+        "espera_escritoras_prom_us": {
+          "media": 1129.7482,
+          "minimo": 1050.519,
+          "maximo": 1208.515,
+          "desviacion_estandar": 59.22830277578452
+        },
+        "espera_escritoras_max_us": {
+          "media": 2071.154,
+          "minimo": 1821.607,
+          "maximo": 2557.435,
+          "desviacion_estandar": 290.14110356859123
+        }
+      }
+    },
+    {
+      "caso": "C5",
+      "modo": "atomic",
+      "repeticiones": 5,
+      "metricas": {
+        "operaciones_lectura": {
+          "media": 1600,
+          "minimo": 1600,
+          "maximo": 1600,
+          "desviacion_estandar": 0.0
+        },
+        "operaciones_escritura": {
+          "media": 200,
+          "minimo": 200,
+          "maximo": 200,
+          "desviacion_estandar": 0.0
+        },
+        "operaciones_totales": {
+          "media": 1800,
+          "minimo": 1800,
+          "maximo": 1800,
+          "desviacion_estandar": 0.0
+        },
+        "version_final": {
+          "media": 200,
+          "minimo": 200,
+          "maximo": 200,
+          "desviacion_estandar": 0.0
+        },
+        "doble_version_final": {
+          "media": 400,
+          "minimo": 400,
+          "maximo": 400,
+          "desviacion_estandar": 0.0
+        },
+        "inconsistencias": {
+          "media": 0,
+          "minimo": 0,
+          "maximo": 0,
+          "desviacion_estandar": 0.0
+        },
+        "violaciones_exclusion": {
+          "media": 0,
+          "minimo": 0,
+          "maximo": 0,
+          "desviacion_estandar": 0.0
+        },
+        "max_lectoras_simultaneas": {
+          "media": 8,
+          "minimo": 8,
+          "maximo": 8,
+          "desviacion_estandar": 0.0
+        },
+        "tiempo_pared_ms": {
+          "media": 673.5334,
+          "minimo": 604.689,
+          "maximo": 781.56,
+          "desviacion_estandar": 71.16566648532141
+        },
+        "tiempo_cpu_ms": {
+          "media": 3702.3174,
+          "minimo": 3141.963,
+          "maximo": 4583.392,
+          "desviacion_estandar": 591.0579009655482
+        },
+        "espera_lectoras_prom_us": {
+          "media": 2032.116,
+          "minimo": 1719.601,
+          "maximo": 2540.454,
+          "desviacion_estandar": 335.5117785689498
+        },
+        "espera_lectoras_max_us": {
+          "media": 58191.6614,
+          "minimo": 38823.604,
+          "maximo": 82108.863,
+          "desviacion_estandar": 18758.465431958986
+        },
+        "espera_escritoras_prom_us": {
+          "media": 1949.3466,
+          "minimo": 1662.729,
+          "maximo": 2284.652,
+          "desviacion_estandar": 269.4454175047332
+        },
+        "espera_escritoras_max_us": {
+          "media": 13290.532,
+          "minimo": 11062.08,
+          "maximo": 17012.456,
+          "desviacion_estandar": 2246.3590899788255
+        },
+        "fallos_recurso_ocupado": {
+          "media": 1272107.6,
+          "minimo": 1074860,
+          "maximo": 1590342,
+          "desviacion_estandar": 194689.4840413832
+        },
+        "fallos_escritoras_esperando": {
+          "media": 2388234,
+          "minimo": 2033515,
+          "maximo": 2686775,
+          "desviacion_estandar": 275177.6095170172
+        },
+        "fallos_cas": {
+          "media": 728.8,
+          "minimo": 637,
+          "maximo": 836,
+          "desviacion_estandar": 79.92621597448486
+        },
+        "fallos_totales": {
+          "media": 3661070.4,
+          "minimo": 3109114,
+          "maximo": 4277754,
+          "desviacion_estandar": 453835.01212478086
+        }
+      }
+    }
+  ]
+}
