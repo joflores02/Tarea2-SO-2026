@@ -1,5 +1,5 @@
+
 Tarea 2: Lectores y escritores - Sistemas Operativos, 2026
-Proyecto en desarrollo.
 
 Requisitos: Linux o WSL, make y g++ compatible con C++17.
 
@@ -19,7 +19,17 @@ Ejemplos:
   ./rw cond lectores 6 2 100 200 500
   ./rw atomic escritores 6 2 100 200 500
 
+Repetir E1 automáticamente (requiere Python 3, sin paquetes adicionales):
+  make
+  python3 pruebas/ejecutar_e1.py --ejecutable ./rw --commit "$(git rev-parse HEAD)"
+
+El script realiza 100 ejecuciones (cinco casos, cuatro combinaciones y cinco repeticiones),
+con traza habilitada en el modo cond, y guarda los resultados en resultados/e1.json,
+excluido de Git. No sobrescribe resultados existentes.
+Para otra ejecución, indicar una ruta nueva con --salida resultados/e1_otro.json.
+
 Mediciones E2: usar notraza y repetir cada caso cinco veces.
+Comparar cond escritores y atomic escritores en el mismo equipo.
 Para el caso 8 lectoras, 8 escritoras y duraciones 0, usar K = 10000.
 Se muestran tiempos de pared y CPU en ms y esperas promedio y máximas en us.
 El tiempo de CPU incluye a todas las hebras del proceso.

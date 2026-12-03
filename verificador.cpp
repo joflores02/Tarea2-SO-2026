@@ -6,7 +6,6 @@
 
 ResultadoVerificacion verificar_traza(
     const std::vector<AnotacionTraza>& traza, Politica politica) {
-    // Estado reconstruido: independiente del estado real del monitor.
     long lectoras_activas = 0;
     long escritoras_activas = 0;
     long lectoras_pendientes = 0;
@@ -15,7 +14,6 @@ ResultadoVerificacion verificar_traza(
     long siguiente_turno_pedido = 0;
     long siguiente_turno_entrada = 0;
 
-    // Cada hebra puede tener como maximo una solicitud en curso.
     struct Solicitud {
         Tipo tipo;
         long turno;
@@ -23,7 +21,6 @@ ResultadoVerificacion verificar_traza(
     };
     std::unordered_map<int, Solicitud> solicitudes;
 
-    // Indice desde cero, igual que en el vector de anotaciones.
     auto error = [&](std::size_t i, const char* regla) -> ResultadoVerificacion {
         std::cerr << "Violacion de traza en anotacion " << i
                   << ": " << regla << '\n';
@@ -33,9 +30,6 @@ ResultadoVerificacion verificar_traza(
     if (politica != Politica::Lectores && politica != Politica::Escritores &&
         politica != Politica::Fifo)
         return error(0, "politica desconocida");
-
-    // En esta tarea L, E y K son positivos: una traza completa no es vacia.
-    // No llamar al verificador si se ejecuto con notraza.
     if (traza.empty())
         return error(0, "traza vacia");
 
@@ -60,8 +54,6 @@ ResultadoVerificacion verificar_traza(
             }
 
             if (lectora) {
-                // R3: Pide debe ir seguido inmediatamente de su Entra
-                // si no hay escritora activa al registrar la solicitud.
                 if (politica == Politica::Lectores && escritoras_activas == 0) {
                     if (i + 1 == traza.size())
                         return error(i, "lectores: falta Entra inmediato");
@@ -101,8 +93,6 @@ ResultadoVerificacion verificar_traza(
                     return error(i, "FIFO: admision fuera de orden");
                 ++siguiente_turno_entrada;
             }
-
-            // Contar evidencia antes de incorporar la nueva lectora.
             if (lectora) {
                 if (politica == Politica::Lectores && escritoras_pendientes > 0)
                     ++evidencia;
@@ -133,8 +123,6 @@ ResultadoVerificacion verificar_traza(
             return error(i, "accion desconocida");
         }
     }
-
-    // Al verificar despues de join(), no debe quedar ninguna solicitud en curso.
     if (!solicitudes.empty() || lectoras_activas != 0 || escritoras_activas != 0 ||
         lectoras_pendientes != 0 || escritoras_pendientes != 0) {
         std::cerr << "Violacion de traza al finalizar (indice " << traza.size()
