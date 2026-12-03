@@ -29,3 +29,14 @@
 # Build directories
 build/
 cmake-build-*/
+
+# Resultados de nuevas ejecuciones locales
+/resultados/e1*.json
+/resultados/e2*.json
+/resultados/trazas_*/
+
+# Cache de Python y archivos temporales
+__pycache__/
+*.py[cod]
+*.tmp
+*~
